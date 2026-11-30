@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Speechling 離線口說與聽力訓練 (1,000句雙分級)</title>
+  <title>Speechling 口說與聽力訓練 (1,000句雙分級)</title>
   <style>
     :root {
       --primary: #2b7de9;
@@ -127,7 +127,7 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 4px;
-      padding: 4px 10px;
+      padding: 5px 11px;
       font-size: 12px;
       color: var(--text-main);
       cursor: pointer;
@@ -604,7 +604,7 @@
       <div class="chinese-sub" id="chineseSub"></div>
       <div class="tip-text" id="tipText"></div>
       <div class="answer-actions">
-        <button class="pill-btn" onclick="speakCurrent()">🔊 聽標準發音</button>
+        <button class="pill-btn" id="playStdBtn" onclick="speakCurrent()">🔊 聽標準發音</button>
         <button class="pill-btn" id="playMyRecBtn" style="display:none;" onclick="playMyRecording()">🎧 聽我的錄音</button>
         <button class="pill-btn" id="masterBtn" onclick="toggleMastered()">👍 標記已掌握</button>
         <button class="pill-btn" id="starBtn" onclick="toggleStar()">⭐ 加入錯題本</button>
@@ -660,8 +660,9 @@
     </div>
   </div>
 
-  <!-- 隱藏的音訊播放器 (強制 playsinline 相容 iOS Safari) -->
-  <audio id="userAudioPlayer" playsinline webkit-playsinline></audio>
+  <!-- 雙音訊播放器：1. 標準發音 MP3 串流  2. 使用者錄音回放 -->
+  <audio id="ttsAudioPlayer" playsinline webkit-playsinline preload="none"></audio>
+  <audio id="userAudioPlayer" playsinline webkit-playsinline preload="none"></audio>
 
 <script>
 // ============================================================================
@@ -1247,7 +1248,7 @@ const ADVANCED_DATA = [
       { en: "Don't take it personally.", zh: "別往心裡去 / 別針對自己。", tip: "take it personally 指把事情當成對個人的攻擊" },
       { en: "I'm exhausted today.", zh: "我今天累壞了。", tip: "比 tired 程度更強的疲憊" },
       { en: "Take your time.", zh: "慢慢來，不急。", tip: "連音：Take-your-time，非常友善的日常用語" },
-      { en: "I appreciate your help.", zh: "我很感謝你的幫忙。", tip: "比 Thank you 更正式、誠懇一点" },
+      { en: "I appreciate your help.", zh: "我很感謝你的幫忙。", tip: "比 Thank you 更正式、誠懇一點" },
       { en: "My bad.", zh: "我的錯 / 不好意思。", tip: "輕鬆承認小失誤的口語" },
       { en: "It's up to you.", zh: "由你決定。", tip: "把決定權交給對方" },
       { en: "I'm starving.", zh: "我快餓死了。", tip: "比 I'm hungry 更誇張生動的說法" },
@@ -1435,7 +1436,7 @@ const ADVANCED_DATA = [
       { en: "We'll split the bill.", zh: "我們要分開付 / 平分帳單。", tip: "AA 制的道地說法" },
       { en: "It's on me.", zh: "這餐我請客。", tip: "搶著付錢時說" },
       { en: "Keep the change.", zh: "不用找零了。", tip: "付現給小費時說" },
-      { en: "Can I get this to go? (Doggy bag)", zh: "這可以幫我打包嗎？", tip: "吃不完請店員打包" },
+      { en: "Can I get this to go?", zh: "這可以幫我打包嗎？", tip: "吃不完請店員打包" },
       { en: "Do you have oat milk?", zh: "你們有燕麥奶嗎？", tip: "咖啡廳換奶選項" },
       { en: "Can I get a receipt?", zh: "可以給我收據嗎？", tip: "receipt 的 p 不發音" },
       { en: "What's the Wi-Fi password?", zh: "請問 Wi-Fi 密碼是多少？", tip: "咖啡廳必問" },
@@ -1491,7 +1492,7 @@ const ADVANCED_DATA = [
       { en: "Can I exchange this for a smaller size?", zh: "我可以換小一號的尺寸嗎？", tip: "exchange 換貨" },
       { en: "Here is my receipt.", zh: "這是我的收據。", tip: "退換貨出示憑證" },
       { en: "What's your return policy?", zh: "你們的退貨規定是什麼？", tip: "購買前確認能否退換" },
-      { en: "It's defective / broken.", zh: "這個商品有瑕疵 / 壞掉了。", tip: "defective 有缺陷的" },
+      { en: "It's defective or broken.", zh: "這個商品有瑕疵或壞掉了。", tip: "defective 有缺陷的" },
       { en: "It's out of stock.", zh: "這個缺貨了。", tip: "out of stock 售罄" },
       { en: "When will it be back in stock?", zh: "什麼時候會補貨？", tip: "詢問補貨時間" },
       { en: "Buy one, get one free.", zh: "買一送一。", tip: "英文常縮寫為 BOGO" },
@@ -1511,7 +1512,7 @@ const ADVANCED_DATA = [
       { en: "Can I put this on hold?", zh: "我可以請你們先幫我保留這件嗎？", tip: "put on hold 暫時保留" },
       { en: "All sales are final.", zh: "特價商品售出概不退換。", tip: "清倉標籤常見警語" },
       { en: "It's brand new.", zh: "這是全新的。", tip: "brand new 全新" },
-      { en: "Second-hand / Used.", zh: "二手的。", tip: "購買二手品時常見" }
+      { en: "Second-hand or used.", zh: "二手的。", tip: "購買二手品時常見" }
     ]
   },
   {
@@ -1533,7 +1534,7 @@ const ADVANCED_DATA = [
       { en: "Does this train stop at Central Station?", zh: "這班車有停中央車站嗎？", tip: "上車前確認停靠站" },
       { en: "Please let me off here.", zh: "請讓我在這裡下車。", tip: "搭計程車時說" },
       { en: "Keep going straight, please.", zh: "請繼續直開，謝謝。", tip: "指揮司機方向" },
-      { en: "I missed my flight / train.", zh: "我錯過班機 / 火車了。", tip: "miss 表示錯過班次" },
+      { en: "I missed my flight.", zh: "我錯過班機了。", tip: "miss 表示錯過班次" },
       { en: "The flight is delayed.", zh: "班機延誤了。", tip: "delayed 延遲" },
       { en: "Window or aisle seat?", zh: "請問要靠窗還是靠走道的座位？", tip: "aisle 的 s 不發音，唸 I'll" },
       { en: "I'd like to check in, please.", zh: "我要辦理入住（或報到）。", tip: "飯店與機場通用" },
@@ -1602,7 +1603,7 @@ const ADVANCED_DATA = [
       { en: "I got burned.", zh: "我燙傷了。", tip: "燙傷或曬傷" },
       { en: "I cut my finger.", zh: "我切到手了。", tip: "割傷" },
       { en: "Do you have a Band-Aid?", zh: "你有OK繃嗎？", tip: "Band-Aid 已成為OK繃的通用詞" },
-      { en: "Watch out! / Be careful!", zh: "小心！", tip: "警告突發危險" },
+      { en: "Watch out! Be careful!", zh: "小心！", tip: "警告突發危險" },
       { en: "Look out!", zh: "當心！（有東西飛過來或車來了）", tip: "比 Be careful 更緊急" },
       { en: "My car broke down.", zh: "我的車拋錨了。", tip: "break down 機械故障拋錨" },
       { en: "I have a flat tire.", zh: "我的輪胎爆胎了。", tip: "flat tire 沒氣/爆胎" },
@@ -1631,7 +1632,7 @@ const ADVANCED_DATA = [
     name: "進階 8：社交聊天與興趣嗜好 (50句)",
     items: [
       { en: "What do you do for a living?", zh: "請問你是從事什麼行業的？", tip: "認識新朋友問職業的標準說法" },
-      { en: "I work in IT / tech.", zh: "我在科技業 / 資訊業工作。", tip: "簡潔介紹產業" },
+      { en: "I work in IT.", zh: "我在資訊科技業工作。", tip: "簡潔介紹產業" },
       { en: "Where are you from?", zh: "你從哪裡來？", tip: "詢問家鄉或國籍" },
       { en: "I'm from Taiwan.", zh: "我來自台灣。", tip: "自我介紹" },
       { en: "What do you like to do in your free time?", zh: "你空閒時喜歡做什麼？", tip: "開啟興趣話題" },
@@ -1743,7 +1744,7 @@ const ADVANCED_DATA = [
     name: "進階 10：電話溝通與線上聯絡 (50句)",
     items: [
       { en: "Hello, may I speak to John?", zh: "你好，請問我可以找 John 嗎？", tip: "打電話找人的標準禮貌問法" },
-      { en: "Speaking. / This is he.", zh: "我就是（本人接聽）。", tip: "接電話確認是本人時說 Speaking" },
+      { en: "Speaking. This is he.", zh: "我就是（本人接聽）。", tip: "接電話確認是本人時說 Speaking" },
       { en: "Hold on, please. I'll put you through.", zh: "請稍等，我幫您轉接。", tip: "put you through 轉接電話" },
       { en: "He's not available right now.", zh: "他現在不方便接電話。", tip: "婉轉告知對方不在或忙碌" },
       { en: "Can I take a message?", zh: "需要我幫您留言嗎？", tip: "幫不在的人接聽電話" },
@@ -1799,7 +1800,7 @@ const ADVANCED_DATA = [
 // ============================================================================
 // 三、狀態管理與本地儲存
 // ============================================================================
-const STORAGE_KEY = "speechling_offline_v3_ios";
+const STORAGE_KEY = "speechling_offline_v4_audio";
 let state = {
   mode: "speak",          // speak | listen | shadow
   level: "basic",         // basic | advanced | starred
@@ -1813,13 +1814,16 @@ let state = {
   seenSet: [],
   masteredSet: [],
   starredSet: [],
-  recCount: 0,
-  deckOrder: []
+  recCount: 0
 };
 
 function loadState() {
   try {
-    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || localStorage.getItem("speechling_offline_v2"));
+    const saved = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) ||
+      localStorage.getItem("speechling_offline_v3_ios") ||
+      localStorage.getItem("speechling_offline_v2")
+    );
     if (saved) {
       state = { ...state, ...saved };
       if (!["basic", "advanced", "starred"].includes(state.level)) {
@@ -1881,42 +1885,8 @@ function getCurrentDeck() {
 }
 
 // ============================================================================
-// 四、iOS Safari 音訊解鎖與語音引擎 (TTS + STT + MP4 MediaRecorder)
+// 四、標準 <audio> 真人 MP3 語音串流引擎 (徹底繞過 iOS speechSynthesis 靜音限制)
 // ============================================================================
-let iosAudioUnlocked = false;
-let sharedAudioCtx = null;
-
-function unlockIOSAudio() {
-  if (iosAudioUnlocked) return;
-  try {
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    if (AudioContextClass) {
-      if (!sharedAudioCtx) sharedAudioCtx = new AudioContextClass();
-      if (sharedAudioCtx.state === 'suspended') {
-        sharedAudioCtx.resume();
-      }
-      // 播放一段極短無聲緩衝解鎖 iOS WebKit 音訊輸出通道
-      const buffer = sharedAudioCtx.createBuffer(1, 1, 22050);
-      const source = sharedAudioCtx.createBufferSource();
-      source.buffer = buffer;
-      source.connect(sharedAudioCtx.destination);
-      source.start(0);
-    }
-    if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-      const emptyUtter = new SpeechSynthesisUtterance('');
-      emptyUtter.volume = 0;
-      window.speechSynthesis.speak(emptyUtter);
-    }
-    iosAudioUnlocked = true;
-  } catch (e) {}
-}
-
-// 綁定首次觸控與點擊解鎖音訊
-['touchstart', 'touchend', 'click', 'keydown'].forEach(evt => {
-  document.addEventListener(evt, unlockIOSAudio, { once: true, passive: true });
-});
-
 function releaseActiveMicStream() {
   if (activeMicStream) {
     try {
@@ -1926,51 +1896,78 @@ function releaseActiveMicStream() {
   }
 }
 
+function fallbackWebSpeech(text, rate) {
+  if (!('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'en-US';
+    utter.rate = rate;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {}
+}
+
 function speakCurrent(overrideRate) {
-  unlockIOSAudio();
   const card = getActiveCard();
   if (!card) return;
-  if (!('speechSynthesis' in window)) {
-    alert("您的瀏覽器不支援語音合成功能。");
-    return;
-  }
 
-  // 若麥克風還在佔用 iOS AudioSession，先釋放音軌才能正常發出聲音
   if (isRecording) {
     stopRecording();
   }
   releaseActiveMicStream();
 
-  try {
-    window.speechSynthesis.cancel();
-    if (window.speechSynthesis.paused) {
-      window.speechSynthesis.resume();
+  // 清理斜線替代說法，讓語音唸起來更流暢
+  const cleanText = card.en.replace(/\s*\/\s*/g, ", ");
+  const encoded = encodeURIComponent(cleanText);
+  const rate = overrideRate || state.speed;
+
+  // 多組公開真人 MP3 語音串流來源 (使用已驗證在 iPhone 可發聲的 <audio> 標籤)
+  const sources = [
+    `https://translate.googleapis.com/translate_tts?ie=UTF-8&client=gtx&tl=en-US&q=${encoded}`,
+    `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`
+  ];
+
+  const ttsPlayer = document.getElementById("ttsAudioPlayer");
+  const playStdBtn = document.getElementById("playStdBtn");
+  if (playStdBtn) playStdBtn.textContent = "⏳ 載入語音...";
+
+  let sourceIdx = 0;
+
+  function tryPlaySource() {
+    if (sourceIdx >= sources.length) {
+      if (playStdBtn) playStdBtn.textContent = "🔊 聽標準發音";
+      fallbackWebSpeech(cleanText, rate);
+      return;
     }
-  } catch (e) {}
 
-  const utter = new SpeechSynthesisUtterance(card.en);
-  utter.lang = 'en-US';
-  utter.rate = overrideRate || state.speed;
-  utter.pitch = 1.0;
-  utter.volume = 1.0;
+    ttsPlayer.pause();
+    ttsPlayer.src = sources[sourceIdx];
+    ttsPlayer.playbackRate = rate;
+    ttsPlayer.volume = 1.0;
 
-  // iOS Safari 避坑：僅在非 iOS 裝置指定 voice 物件，iOS 直接交由系統原生 lang='en-US' 引擎發音最穩定
-  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  if (!isIOS) {
-    const voices = window.speechSynthesis.getVoices();
-    const preferred = voices.find(v => v.lang === 'en-US' && (v.name.includes('Google') || v.name.includes('Samantha') || v.name.includes('Natural')))
-                   || voices.find(v => v.lang.startsWith('en-US'));
-    if (preferred) utter.voice = preferred;
+    ttsPlayer.onplaying = () => {
+      if (playStdBtn) playStdBtn.textContent = "🔊 播放中...";
+    };
+
+    ttsPlayer.onended = () => {
+      if (playStdBtn) playStdBtn.textContent = "🔊 聽標準發音";
+    };
+
+    ttsPlayer.onerror = () => {
+      sourceIdx += 1;
+      tryPlaySource();
+    };
+
+    const p = ttsPlayer.play();
+    if (p !== undefined) {
+      p.catch(() => {
+        sourceIdx += 1;
+        tryPlaySource();
+      });
+    }
   }
 
-  // 稍微延遲 50ms 確保 iOS 音訊階段已從錄音模式切回播放模式
-  setTimeout(() => {
-    window.speechSynthesis.speak(utter);
-  }, 50);
-}
-
-if ('speechSynthesis' in window) {
-  window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+  tryPlaySource();
 }
 
 // 錄音與語音辨識
@@ -2012,7 +2009,6 @@ function setupSpeechRecognition() {
 
 function getSupportedAudioMimeType() {
   if (typeof MediaRecorder === 'undefined' || !MediaRecorder.isTypeSupported) return '';
-  // iOS Safari 僅支援 audio/mp4 (AAC)，Chrome/Edge 支援 audio/webm
   const types = [
     'audio/mp4',
     'audio/mp4;codecs=mp4a.40.2',
@@ -2028,7 +2024,6 @@ function getSupportedAudioMimeType() {
 }
 
 async function toggleRecording() {
-  unlockIOSAudio();
   if (isRecording) {
     stopRecording();
   } else {
@@ -2037,10 +2032,8 @@ async function toggleRecording() {
 }
 
 async function startRecording() {
-  // 停止正在播放的 TTS，避免同時發聲干擾收音
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  const ttsPlayer = document.getElementById("ttsAudioPlayer");
+  if (ttsPlayer) ttsPlayer.pause();
 
   isRecording = true;
   const btn = document.getElementById("recordBtn");
@@ -2051,7 +2044,7 @@ async function startRecording() {
   saveState();
   updateStatsUI();
 
-  // 1. 啟動本地錄音 (指定 iOS 相容格式)
+  // 1. 啟動本地錄音
   try {
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       releaseActiveMicStream();
@@ -2080,12 +2073,9 @@ async function startRecording() {
         releaseActiveMicStream();
       };
 
-      // 傳入 timeslice 確保 iOS Safari 定期寫入音訊緩衝區
       mediaRecorder.start(250);
     }
-  } catch (err) {
-    // 忽略麥克風硬體錯誤，保留純語音辨識嘗試
-  }
+  } catch (err) {}
 
   // 2. 啟動瀏覽器語音轉文字
   recognition = setupSpeechRecognition();
@@ -2115,11 +2105,10 @@ function stopRecording() {
 }
 
 function playMyRecording() {
-  unlockIOSAudio();
   releaseActiveMicStream();
-  if ('speechSynthesis' in window) {
-    window.speechSynthesis.cancel();
-  }
+  const ttsPlayer = document.getElementById("ttsAudioPlayer");
+  if (ttsPlayer) ttsPlayer.pause();
+
   const player = document.getElementById("userAudioPlayer");
   if (player && player.src) {
     player.currentTime = 0;
@@ -2127,7 +2116,6 @@ function playMyRecording() {
     const playPromise = player.play();
     if (playPromise !== undefined) {
       playPromise.catch(() => {
-        // 若首次播放受阻，重新載入後再觸發一次
         player.load();
         player.play().catch(() => {});
       });
@@ -2252,7 +2240,6 @@ function renderCard() {
     updateStatsUI();
   }
 
-  // 依據模式調整畫面
   if (state.mode === "speak") {
     titleEl.textContent = "用英文說：";
     promptEl.textContent = card.zh;
@@ -2303,7 +2290,6 @@ function revealAnswer(isShadowMode = false) {
   chineseSubEl.textContent = card.zh;
   tipEl.textContent = `💡 ${card.tip}`;
 
-  // 聽寫模式核對拼字
   if (state.mode === "listen") {
     const userTyped = document.getElementById("dictationInput").value.trim();
     if (userTyped) {
@@ -2338,7 +2324,6 @@ function updateCardActionButtons(card) {
 }
 
 function handleMainAction() {
-  unlockIOSAudio();
   if (!state.isRevealed) {
     revealAnswer();
   } else {
@@ -2370,7 +2355,6 @@ function shuffleDeck() {
 }
 
 function setMode(newMode) {
-  unlockIOSAudio();
   state.mode = newMode;
   document.querySelectorAll(".mode-btn").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.mode === newMode);
