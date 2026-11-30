@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英文口說與聽力練習 - 1,000 句分級高頻短語</title>
+  <style>
+    /* ==========================================================================
+       純淨離線響應式樣式表（零外部依賴，確保任何環境秒開流暢）
+       ========================================================================== */
+    :root {
+      --primary: #2e78b7;
+      --primary-hover: #236196;
+      --primary-light: #eef5fc;
+      --accent-red: #d9442b;
+      --accent-red-dark: #c0321b;
+      --text-main: #2b303a;
+      --text-sub: #64748b;
+      --text-prompt: #7da3c8;
+      --border: #e2e8f0;
+      --bg-footer: #f4f6f8;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --yellow: #ca8a04;
+      --yellow-bg: #fefce8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #ffffff;
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      line-height: 1.5;
+    }
+
+    button, select, input, textarea {
+      font-family: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* 動畫 */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(217, 68, 43, 0.65); }
+      70% { transform: scale(1.03); box-shadow: 0 0 0 18px rgba(217, 68, 43, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(217, 68, 43, 0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+
+    /* ==================== 頂部導覽列 ==================== */
+    header {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px 24px 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mode-label {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #374151;
+      margin-right: 4px;
+    }
+
+    .help-circle-btn {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #1f2937;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+    }
+    .help-circle-btn:hover { background: #4b5563; }
+
+    .mode-tab {
+      padding: 6px 16px;
+      border-radius: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--primary);
+      transition: all 0.15s;
+    }
+    .mode-tab:hover { background-color: var(--primary-light); }
+    .mode-tab.active {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .header-stats {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 600;
+      transition: opacity 0.15s;
+    }
+    .stat-item:hover { opacity: 0.8; }
+
+    .stat-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      transition: all 0.15s;
+    }
+    .stat-badge.amber { background: #fffbeb; }
+    .stat-badge.blue { background: #eff6ff; }
+    .stat-badge.yellow { background: #fefce8; }
+    .stat-badge.mastered-active {
+      background: #dcfce7;
+      box-shadow: 0 0 0 2px #4ade80;
+    }
+    .stat-badge.bookmarked-active {
+      background: #fef08a;
+      box-shadow: 0 0 0 2px #facc15;
+    }
+
+    /* ==================== 中央核心練習區 ==================== */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 16px 20px 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .level-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    #prompt-heading {
+      font-size: clamp(24px, 4vw, 34px);
+      font-weight: 400;
+      color: #1f2937;
+      letter-spacing: 0.02em;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .prompt-container {
+      width: 100%;
+      min-height: 115px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 20px;
+      padding: 0 8px;
+    }
+
+    #prompt-zh {
+      font-size: clamp(26px, 4.5vw, 36px);
+      font-weight: 400;
+      color: var(--text-prompt);
+      line-height: 1.45;
+    }
+
+    /* 演講跟讀區 */
+    #shadowing-box {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    #shadowing-en {
+      font-size: clamp(22px, 3.8vw, 30px);
+      font-weight: 700;
+      color: #111827;
+    }
+    #shadowing-tip {
+      font-size: 13px;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 4px 14px;
+      border-radius: 999px;
+    }
+
+    /* 理解模式區 */
+    #listening-box {
+      width: 100%;
+      max-width: 500px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+    .listen-btn-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .btn-circle-play {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(46, 120, 183, 0.25);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-circle-play:hover {
+      background: var(--primary-hover);
+      transform: scale(1.05);
+    }
+    .btn-pill-slow {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #bfdbfe;
+      background: #eff6ff;
+      color: var(--primary);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-pill-slow:hover { background: #dbeafe; }
+
+    #dictation-input {
+      width: 100%;
+      padding: 10px 16px;
+      text-align: center;
+      font-size: 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      outline: none;
+    }
+    #dictation-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(46, 120, 183, 0.15);
+    }
+    #dictation-feedback {
+      margin-top: 6px;
+      font-size: 14px;
+      min-height: 20px;
+    }
+
+    /* 錄音按鈕與結果區 */
+    #recorder-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+      width: 100%;
+    }
+
+    .mic-btn-outer {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 2px solid #555555;
+      padding: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+    .mic-btn-outer:hover {
+      transform: scale(1.04);
+      border-color: var(--accent-red);
+    }
+    .mic-btn-outer:active { transform: scale(0.97); }
+
+    .mic-btn-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background-color: var(--accent-red);
+      transition: all 0.2s ease;
+    }
+    .mic-btn-outer.is-recording {
+      animation: pulse-ring 1.5s infinite;
+      border-color: var(--accent-red);
+    }
+    .mic-btn-outer.is-recording .mic-btn-inner {
+      border-radius: 18px;
+      width: 42px;
+      height: 42px;
+      background-color: var(--accent-red-dark);
+    }
+
+    #recording-status {
+      font-size: 14px;
+      color: var(--text-sub);
+      min-height: 20px;
+      text-align: center;
+    }
+    #recording-status.active-rec {
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    #stt-result-box {
+      max-width: 500px;
+      width: 100%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      text-align: center;
+    }
+    .stt-label {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 2px;
+    }
+    #stt-transcript {
+      font-size: 17px;
+      font-weight: 500;
+      color: #1e293b;
+    }
+
+    /* 揭曉答案卡片 */
+    #answer-reveal-box {
+      width: 100%;
+      max-width: 580px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    #answer-en {
+      font-size: clamp(22px, 4vw, 28px);
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+      user-select: text;
+    }
+    #answer-zh {
+      font-size: 17px;
+      color: #5b85b0;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    #answer-tip {
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      padding: 8px 16px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+      transition: background 0.15s;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .btn-outline {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .btn-amber {
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-amber:hover { background: #fef3c7; }
+
+    .answer-divider {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn-dark {
+      padding: 8px 18px;
+      border-radius: 8px;
+      background: #1f2937;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .btn-dark:hover { background: #111827; }
+
+    .btn-mastered-active {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #22c55e;
+      background: var(--green-bg);
+      color: var(--green);
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-bookmark-active {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid #eab308;
+      background: var(--yellow-bg);
+      color: #854d0e;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* 翻牌前操作列（還原截圖「我不知道。給我看看。」） */
+    #pre-answer-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-nav-arrow {
+      padding: 9px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: #64748b;
+      font-size: 14px;
+    }
+    .btn-nav-arrow:hover {
+      background: #f8fafc;
+      color: #0f172a;
+    }
+    #btn-show-answer {
+      padding: 9px 24px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: #374151;
+      font-size: 15px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+    }
+    #btn-show-answer:hover { background: #f8fafc; }
+
+    #btn-toggle-norecord {
+      font-size: 14px;
+      color: var(--primary);
+    }
+    #btn-toggle-norecord:hover { text-decoration: underline; }
+
+    /* ==================== 底部控制區 ==================== */
+    .bottom-wrapper {
+      width: 100%;
+    }
+
+    .sub-footer-bar {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+
+    .sub-footer-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .link-btn {
+      color: var(--primary);
+      font-size: 14px;
+    }
+    .link-btn:hover { text-decoration: underline; }
+
+    .badge-nomic {
+      font-size: 12px;
+      color: #b45309;
+      background: #fffbeb;
+      padding: 2px 8px;
+      border-radius: 4px;
+    }
+
+    .footer-q-btn {
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 16px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .footer-q-btn:hover { background: var(--primary-light); }
+
+    footer {
+      width: 100%;
+      background-color: var(--bg-footer);
+      border-top: 1px solid var(--border);
+      padding: 14px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .footer-selects {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    select.app-select {
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-size: 14px;
+      color: #334155;
+      outline: none;
+    }
+    select.app-select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(46, 120, 183, 0.15);
+    }
+
+    #select-level {
+      min-width: 215px;
+      font-weight: 500;
+    }
+
+    #select-category {
+      min-width: 250px;
+      flex: 1;
+      max-width: 360px;
+    }
+
+    .footer-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      color: #475569;
+    }
+
+    .counter-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-footer-tool {
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 6px 11px;
+      font-size: 13px;
+      color: #334155;
+    }
+    .btn-footer-tool:hover { background: #f8fafc; }
+    .btn-footer-tool.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .btn-reset-x {
+      color: #475569;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 6px 10px;
+      border-radius: 6px;
+    }
+    .btn-reset-x:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+
+    /* ==================== 彈窗樣式 ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.12);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .modal-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    .modal-close {
+      font-size: 22px;
+      color: #94a3b8;
+      padding: 0 6px;
+    }
+    .modal-close:hover { color: #334155; }
+
+    .modal-body {
+      padding: 16px 0;
+      font-size: 14px;
+      color: #475569;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .shortcut-box {
+      background: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .shortcut-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+    kbd {
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: monospace;
+      font-size: 11px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      text-align: center;
+    }
+    .stat-card {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #f8fafc;
+    }
+    .stat-card-num {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .stat-card-label {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    textarea.io-box {
+      width: 100%;
+      padding: 10px;
+      font-size: 12px;
+      font-family: monospace;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      resize: vertical;
+    }
+
+    @media (max-width: 640px) {
+      header, .sub-footer-bar, footer { padding-left: 14px; padding-right: 14px; }
+      #select-level, #select-category { width: 100%; max-width: none; }
+      .shortcut-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== 頂部導覽列 ==================== -->
+  <header>
+    <div class="header-left">
+      <div class="mode-label">
+        <span>學習模式</span>
+        <button id="btn-mode-help" type="button" class="help-circle-btn" title="查看模式與快捷鍵說明">?</button>
+        <span>:</span>
+      </div>
+      <button data-mode="speaking" class="mode-tab active">說話</button>
+      <button data-mode="listening" class="mode-tab">理解</button>
+      <button data-mode="shadowing" class="mode-tab">演講</button>
+    </div>
+
+    <!-- 右上角狀態計數器：已看 👁️、錄音 🎙️、已掌握 👍、錯題收藏 ⭐ -->
+    <div class="header-stats">
+      <div class="stat-item" title="已練習/瀏覽題數">
+        <span id="stat-seen">0</span>
+        <span class="stat-badge">👁️</span>
+      </div>
+
+      <div class="stat-item" title="語音錄音練習次數">
+        <span id="stat-recorded">0</span>
+        <span class="stat-badge amber">🎙️</span>
+      </div>
+
+      <button id="btn-toggle-mastered-top" type="button" class="stat-item" title="點擊切換目前題目是否「已掌握」(快捷鍵 K)">
+        <span id="stat-mastered">0</span>
+        <span id="icon-mastered-badge" class="stat-badge blue">👍</span>
+      </button>
+
+      <button id="btn-toggle-bookmark-top" type="button" class="stat-item" title="點擊切換目前題目是否「加入錯題收藏」(快捷鍵 S)">
+        <span id="stat-bookmarked">0</span>
+        <span id="icon-bookmark-badge" class="stat-badge yellow">⭐</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== 中央核心練習區 ==================== -->
+  <main>
+    <div id="current-level-badge" class="level-pill">初級入門 · 1. 基礎問候與道別</div>
+
+    <h1 id="prompt-heading">用英文說：</h1>
+
+    <div class="prompt-container">
+      <!-- 說話模式 / 演講模式：中文題目 -->
+      <p id="prompt-zh">我感覺冷。</p>
+
+      <!-- 演講模式：直接顯示英文與提示 -->
+      <div id="shadowing-box" class="hidden fade-in">
+        <p id="shadowing-en"></p>
+        <p id="shadowing-tip"></p>
+      </div>
+
+      <!-- 理解模式：盲聽喇叭與聽寫區 -->
+      <div id="listening-box" class="hidden fade-in">
+        <div class="listen-btn-row">
+          <button id="btn-listen-play" type="button" class="btn-circle-play" title="播放英文語音 (Space)">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+            </svg>
+          </button>
+          <button id="btn-listen-slow" type="button" class="btn-pill-slow">
+            🐢 慢速 0.8x
+          </button>
+        </div>
+        <div style="width: 100%;">
+          <input id="dictation-input" type="text" autocomplete="off" spellcheck="false" placeholder="（選填）輸入你聽到的英文，按 Enter 檢查..." />
+          <div id="dictation-feedback"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 中央橘紅脈動錄音按鈕與語音辨識結果 -->
+    <div id="recorder-section">
+      <button id="btn-record" type="button" class="mic-btn-outer" aria-label="開始或停止錄音" title="點擊開始/停止錄音 (空白鍵 Space)">
+        <div class="mic-btn-inner"></div>
+      </button>
+
+      <div id="recording-status">點擊紅鈕開口說英文（或按空白鍵）</div>
+
+      <div id="stt-result-box" class="hidden fade-in">
+        <div class="stt-label">系統聽到你說：</div>
+        <div id="stt-transcript"></div>
+      </div>
+    </div>
+
+    <!-- 揭曉答案區 -->
+    <div id="answer-reveal-box" class="hidden fade-in">
+      <div id="answer-en"></div>
+      <div id="answer-zh"></div>
+      <div id="answer-tip"></div>
+
+      <div class="btn-row">
+        <button id="btn-tts-normal" type="button" class="btn-primary">🔊 標準發音</button>
+        <button id="btn-tts-slow" type="button" class="btn-outline">🐢 慢速 0.8x</button>
+        <button id="btn-play-user-audio" type="button" class="btn-amber hidden">🎧 聽我的錄音</button>
+      </div>
+
+      <div class="btn-row answer-divider">
+        <button id="btn-mark-mastered" type="button" class="btn-outline">👍 標記已掌握 (K)</button>
+        <button id="btn-mark-bookmark" type="button" class="btn-outline">⭐ 加入收藏 (S)</button>
+        <button id="btn-next-inside" type="button" class="btn-dark">下一題 →</button>
+      </div>
+    </div>
+
+    <!-- 「我不知道。給我看看。」與「不錄音」切換 -->
+    <div id="pre-answer-actions">
+      <div class="nav-btn-group">
+        <button id="btn-prev-card" type="button" class="btn-nav-arrow" title="上一題 (←)">←</button>
+        <button id="btn-show-answer" type="button">我不知道。給我看看。</button>
+        <button id="btn-next-card" type="button" class="btn-nav-arrow" title="下一題 (→)">→</button>
+      </div>
+      <button id="btn-toggle-norecord" type="button">不錄音</button>
+    </div>
+
+    <!-- 演講跟讀模式控制列 -->
+    <div id="shadowing-controls" class="btn-row hidden">
+      <button id="btn-shadow-prev" type="button" class="btn-outline">← 上一句</button>
+      <button id="btn-shadow-play" type="button" class="btn-primary">🔊 重聽朗讀</button>
+      <button id="btn-shadow-loop" type="button" class="btn-outline">🔁 單句循環：關</button>
+      <button id="btn-shadow-next" type="button" class="btn-dark">下一句 →</button>
+    </div>
+  </main>
+
+  <!-- ==================== 中下功能列 + 底部雙下拉選單控制列 ==================== -->
+  <div class="bottom-wrapper">
+    <div class="sub-footer-bar">
+      <div class="sub-footer-left">
+        <button id="btn-open-progress" type="button" class="link-btn">進度管理 / 備份</button>
+        <button id="btn-toggle-accent" type="button" class="link-btn">口音：美式 (en-US)</button>
+        <span id="no-mic-badge" class="badge-nomic hidden">純看題模式（不錄音）</span>
+      </div>
+      <button id="btn-shortcut-help" type="button" class="footer-q-btn" title="鍵盤快捷鍵說明">?</button>
+    </div>
+
+    <footer>
+      <div class="footer-inner">
+        <!-- 左側雙下拉選單（完全還原截圖底部結構） -->
+        <div class="footer-selects">
+          <!-- 下拉選單 1：難度級別切換 -->
+          <select id="select-level" class="app-select" aria-label="選擇難度級別">
+            <option value="beginner">初級入門 (500句 · 5字內)</option>
+            <option value="advanced">進階實用 (500句 · 原版題庫)</option>
+            <option value="bookmarked">⭐ 錯題收藏本</option>
+          </select>
+
+          <!-- 下拉選單 2：主題分類切換（動態對應所選難度下的 10 大主題） -->
+          <select id="select-category" class="app-select" aria-label="選擇練習主題"></select>
+        </div>
+
+        <!-- 右側：題號、隨機亂序、過濾未掌握與重置 ✖ -->
+        <div class="footer-controls">
+          <span id="card-counter" class="counter-box">1 / 500</span>
+          <button id="btn-only-unmastered" type="button" class="btn-footer-tool" title="僅顯示尚未標記已掌握的題目">隱藏已掌握</button>
+          <button id="btn-shuffle" type="button" class="btn-footer-tool" title="切換順序 / 隨機出題">🔀 順序</button>
+          <button id="btn-reset-filter" type="button" class="btn-reset-x" title="重置回初級入門全部主題第 1 題">✖</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== 彈窗：使用說明與快捷鍵 ==================== -->
+  <div id="modal-help" class="modal-backdrop hidden">
+    <div class="modal-card fade-in">
+      <div class="modal-header">
+        <h2 class="modal-title">使用說明與鍵盤快捷鍵</h2>
+        <button id="btn-close-help" type="button" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div><strong style="color: var(--primary);">1. 雙級別 1,000 句題庫：</strong>左下角第一個選單可切換「初級入門（500句，全句 2～5 個單字）」與「進階實用（500句，日常情境完整句）」，第二個選單可挑選該難度下的 10 大主題包。</div>
+        <div><strong style="color: var(--primary);">2. 三種學習模式：</strong>「說話」看中文開口說並比對發音；「理解」盲聽訓練與聽寫；「演講」中英對照跟讀循環。</div>
+        <div class="shortcut-box">
+          <div style="font-weight: 700; color: #1e293b;">⌨️ 鍵盤快捷鍵</div>
+          <div class="shortcut-grid">
+            <div><kbd>Space</kbd> 開始/停止錄音或播放</div>
+            <div><kbd>Enter</kbd> 顯示答案 / 下一題</div>
+            <div><kbd>←</kbd> / <kbd>→</kbd> 上一題 / 下一題</div>
+            <div><kbd>R</kbd> 重聽標準英文發音</div>
+            <div><kbd>K</kbd> 標記 / 取消已掌握 👍</div>
+            <div><kbd>S</kbd> 加入 / 取消錯題收藏 ⭐</div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align: right;">
+        <button id="btn-close-help-bottom" type="button" class="btn-primary">開始練習</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：進度管理與資料備份 ==================== -->
+  <div id="modal-progress" class="modal-backdrop hidden">
+    <div class="modal-card fade-in">
+      <div class="modal-header">
+        <h2 class="modal-title">學習進度與資料備份 (共 1,000 題)</h2>
+        <button id="btn-close-progress" type="button" class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div id="modal-stat-seen" class="stat-card-num">0</div>
+            <div class="stat-card-label">累計練習次數</div>
+          </div>
+          <div class="stat-card">
+            <div id="modal-stat-mastered" class="stat-card-num" style="color: var(--green);">0 / 1000</div>
+            <div class="stat-card-label">已掌握題數</div>
+          </div>
+          <div class="stat-card">
+            <div id="modal-stat-bookmarked" class="stat-card-num" style="color: var(--yellow);">0</div>
+            <div class="stat-card-label">錯題收藏數</div>
+          </div>
+        </div>
+
+        <div style="font-weight: 600; color: #1e293b;">備份或還原學習紀錄（JSON）</div>
+        <div class="btn-row">
+          <button id="btn-export-json" type="button" class="btn-outline" style="flex: 1;">📋 複製進度代碼</button>
+          <button id="btn-import-json" type="button" class="btn-outline" style="flex: 1;">📥 貼上還原進度</button>
+        </div>
+        <textarea id="progress-io-area" class="io-box" rows="3" placeholder="點擊「複製進度代碼」匯出，或貼上代碼後按「貼上還原進度」..."></textarea>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding-top: 8px; border-top: 1px solid #f1f5f9;">
+          <button id="btn-reset-all-data" type="button" style="font-size: 12px; color: #dc2626;">⚠️ 清除所有本地紀錄</button>
+          <span id="progress-toast" style="font-size: 12px; color: var(--green); font-weight: 600;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="user-audio-player" class="hidden"></audio>
+
+  <script>
+    /**
+     * ============================================================================
+     * 題庫 1：初級入門 500 題（嚴格限制每句 2～5 個英文單字，10 大主題 × 50 句）
+     * 格式: [繁體中文（台灣慣用語）, 英文短句(2-5字), 發音/連音/口語小提示]
+     * ============================================================================
+     */
+    const BEGINNER_CATEGORIES = [
+      {
+        id: "beg1",
+        name: "1. 基礎問候與道別",
+        items: [
+          ["你好嗎？", "How are you?", "How are 連讀自然，語調先升後降"],
+          ["好久不見！", "Long time no see!", "美式超常見打招呼短語"],
+          ["你最近好嗎？", "How is it going?", "口語常縮讀成 How's it going?"],
+          ["早安！", "Good morning!", "morning 重音在第一音節 mor-"],
+          ["午安！", "Good afternoon!", "afternoon 重音在最後 -noon"],
+          ["晚安！", "Good night!", "night 尾音 t 輕點即可"],
+          ["很高興認識你。", "Nice to meet you.", "meet you 連讀常帶出 /tʃ/ 音"],
+          ["我也是，很高興認識你。", "Nice meeting you too.", "道別前常用的禮貌回應"],
+          ["等一下見！", "See you later!", "See you 口語常輕唸成 See ya"],
+          ["明天見！", "See you tomorrow!", "tomorrow 重音在第二音節 -mor-"],
+          ["保重喔！", "Take care!", "道別時溫暖的叮嚀"],
+          ["祝你有美好的一天！", "Have a nice day!", "Have a 連讀成 Ha-va"],
+          ["週末愉快！", "Have a great weekend!", "great 雙母音 /eɪ/ 要飽滿"],
+          ["歡迎回來！", "Welcome back!", "歡迎朋友或同事歸來"],
+          ["最近在忙什麼？", "What is new?", "口語常縮讀為 What's new?"],
+          ["一切都好嗎？", "Is everything okay?", "關心對方近況的萬用短句"],
+          ["我過得很好，謝謝。", "I am doing well.", "比 I'm fine 更自然道地"],
+          ["還不錯啦。", "Not too bad.", "美式回答「還行、不錯」的標準講法"],
+          ["老樣子。", "Same as usual.", "same as 連讀順暢"],
+          ["祝你好運！", "Good luck!", "luck 短母音 /ʌ/ 要短促有力"],
+          ["玩得開心點！", "Have fun!", "朋友出門玩耍時的祝福"],
+          ["旅途平安！", "Safe travels!", "送別準備搭車或搭機的朋友"],
+          ["到家跟我說一聲。", "Text me when home.", "現代口語超精簡傳訊叮嚀"],
+          ["保持聯絡喔！", "Keep in touch!", "Keep in 連讀成 Kee-pin"],
+          ["回頭聊！", "Talk to you soon!", "結束對話或通話前的常用語"],
+          ["我該走了。", "I have to go.", "口語常縮讀為 I gotta go."],
+          ["我先閃囉。", "I am heading out.", "head out 意為「出發、離開」"],
+          ["很高興看到你！", "Good to see you!", "比 Nice to meet you 適合熟人重逢"],
+          ["你氣色真好！", "You look great!", "見面讚美對方外觀的第一句"],
+          ["歡迎光臨！", "Welcome in!", "美國店員招呼客人進門常用語"],
+          ["請進！", "Come on in!", "Come on in 三字連讀順滑"],
+          ["請坐。", "Have a seat.", "Have a 連讀成 Ha-va"],
+          ["請自便，別拘束。", "Make yourself at home.", "yourself at 連讀"],
+          ["好久沒聯絡了。", "It has been ages.", "ages 在此誇飾「好長一段時間」"],
+          ["家人也都好嗎？", "How is your family?", "How's your 連讀"],
+          ["代我向他們問好。", "Say hi for me.", "請對方轉達問候"],
+          ["很高興你來了。", "Glad you came.", "Glad you 連讀帶點 /dʒ/ 音"],
+          ["謝謝你特地過來。", "Thanks for coming.", "for 弱讀成 /fər/"],
+          ["下次見囉！", "See you around!", "see you around 意為「有緣再見」"],
+          ["下週見！", "See you next week!", "next 尾音 t 在 w 前可省略"],
+          ["晚點見。", "Catch you later.", "比 See you later 更年輕隨興"],
+          ["一路順風！", "Have a safe trip!", "safe trip 兩個子音銜接自然"],
+          ["祝你今晚愉快！", "Have a good evening!", "good evening 連讀成 goo-devening"],
+          ["睡個好覺。", "Sleep well.", "睡前對家人或伴侶說"],
+          ["做個好夢！", "Sweet dreams!", "sweet 尾音 t 輕化"],
+          ["早安，睡得好嗎？", "Morning! Sleep well?", "日常早上輕鬆問候"],
+          ["你好，有什麼需要幫忙？", "Hi, need any help?", "need any 連讀成 nee-deny"],
+          ["嗨，好久不見！", "Hey, stranger!", "對很久沒見的好友開玩笑打招呼"],
+          ["真巧在這裡遇到你！", "Fancy seeing you here!", "巧遇朋友時的驚喜招呼"],
+          ["保重身體，再見！", "Take care, bye!", "簡潔溫暖的道別收尾"]
+        ]
+      },
+      {
+        id: "beg2",
+        name: "2. 身體感受與情緒",
+        items: [
+          ["我感覺冷。", "I feel cold.", "feel cold 連讀，尾音 d 輕唸"],
+          ["我好熱喔。", "I am so hot.", "so 加重語氣表達「非常」"],
+          ["我餓了。", "I am hungry.", "hungry 重音在第一音節 hun-"],
+          ["我快餓扁了。", "I am starving.", "starving 比 hungry 程度更強"],
+          ["我口渴了。", "I am thirsty.", "th 咬舌輕吹氣發 /θ/"],
+          ["我好累。", "I am exhausted.", "exhausted 的 h 不發音"],
+          ["我想睡覺了。", "I am sleepy.", "sleepy 尾音 -py 輕快"],
+          ["我吃超飽的。", "I am full.", "full 舌尖抵上齒齦發 dark L"],
+          ["我心情很好。", "I feel great.", "feel great 節奏明快"],
+          ["我有點難過。", "I feel sad.", "sad 母音 /æ/ 嘴巴張開"],
+          ["我好開心！", "I am so happy!", "happy 重音在 hap-"],
+          ["我好興奮！", "I am so excited!", "excited 重音在第二音節 -ci-"],
+          ["我有點緊張。", "I am nervous.", "nervous 尾音輕唸 /vəs/"],
+          ["我好無聊。", "I am bored.", "形容人覺得無聊用 bored（不是 boring）"],
+          ["我嚇了一跳。", "I was surprised.", "surprised 尾音 ed 發 /d/"],
+          ["我好生氣。", "I am mad.", "美式口語常用 mad 表達「生氣」"],
+          ["我有點頭暈。", "I feel dizzy.", "dizzy 重音在 diz-"],
+          ["我頭痛。", "I have a headache.", "have a 連讀成 ha-va"],
+          ["我肚子痛。", "I have a stomachache.", "stomach 尾音 ch 發 /k/"],
+          ["我喉嚨痛。", "I have a sore throat.", "sore throat 喉嚨發炎疼痛"],
+          ["我感冒了。", "I have a cold.", "have a cold 患感冒"],
+          ["我發燒了。", "I have a fever.", "fever 重音在 fe-"],
+          ["我好冷喔，在發抖。", "I am freezing.", "freezing 形容「冷到快結冰」"],
+          ["我流汗了。", "I am sweating.", "sweat 發短音 /e/"],
+          ["我好放鬆。", "I feel relaxed.", "relaxed 尾音 ed 發 /t/"],
+          ["我壓力好大。", "I am stressed out.", "stressed out 連讀成 stress-tout"],
+          ["我搞糊塗了。", "I am confused.", "confused 形容人感到困惑"],
+          ["我好擔心。", "I am worried.", "worried 重音在 wor-"],
+          ["我鬆了一口氣。", "What a relief!", "What a 連讀成 Wha-da"],
+          ["我好想家。", "I feel homesick.", "homesick 複合字，重音在前"],
+          ["我感覺好多了。", "I feel much better.", "much better 好多了"],
+          ["我身體不太舒服。", "I feel sick.", "美式常用 feel sick 指「人不舒服/想吐」"],
+          ["我好尷尬喔。", "I feel so awkward.", "awkward 意為「尷尬不自在」"],
+          ["我對你很驕傲。", "I am proud of you.", "proud of 連讀成 proud-ov"],
+          ["我好感動。", "I am so touched.", "touched 尾音 ed 發 /t/"],
+          ["我好失望。", "I am disappointed.", "disappointed 重音在 -poin-"],
+          ["我害怕。", "I am scared.", "scared 尾音 d 輕唸"],
+          ["我很有精神。", "I feel energetic.", "energetic 重音在 -get-"],
+          ["我眼睛好酸。", "My eyes are tired.", "eyes are 連讀成 eye-zar"],
+          ["我肩膀好緊。", "My shoulders are stiff.", "stiff 形容肌肉「僵硬緊繃」"],
+          ["我腳好酸。", "My feet hurt.", "feet 為 foot 的複數"],
+          ["我背痛。", "My back hurts.", "主詞單數 back，動詞 hurt 加 s"],
+          ["我過敏了。", "My allergies are acting up.", "acting up 意為「（老毛病）發作」"],
+          ["我鼻塞了。", "My nose is stuffy.", "stuffy 形容「鼻子不通/悶塞」"],
+          ["我有點想吐。", "I feel nauseous.", "nauseous 形容「噁心反胃」"],
+          ["我精神好多了。", "I am wide awake.", "wide awake 意為「完全清醒」"],
+          ["我快睡著了。", "I am half asleep.", "half 的 l 不發音"],
+          ["我心情超差。", "I am feeling down.", "down 指「情緒低落」"],
+          ["我覺得很孤單。", "I feel lonely.", "lonely 形容「孤單寂寞」"],
+          ["我現在很平靜。", "I feel calm now.", "calm 的 l 不發音 /kɑːm/"]
+        ]
+      },
+      {
+        id: "beg3",
+        name: "3. 高頻萬用短回應",
+        items: [
+          ["沒問題。", "No problem.", "最萬用的答應與客氣回應"],
+          ["聽起來不錯。", "Sounds good.", "贊成提議的第一名短語"],
+          ["很有道理。", "That makes sense.", "makes sense 兩個 s 連讀"],
+          ["看情況。", "It depends.", "depends 重音在第二音節 -pends"],
+          ["我也這麼覺得。", "I think so.", "表達贊同的簡短說法"],
+          ["我不這麼認為。", "I do not think so.", "口語常縮讀成 I don't think so."],
+          ["我不知道。", "I have no idea.", "比 I don't know 更地道"],
+          ["當然可以！", "Of course!", "Of course 尾音 s 發 /s/"],
+          ["沒錯，完全正確。", "Exactly!", "強烈認同對方的說法"],
+          ["真的假的？", "Are you serious?", "表示驚訝或不敢相信"],
+          ["別開玩笑了！", "No way!", "口語表示「不可能吧！」"],
+          ["隨便你，都可以。", "Up to you.", "把決定權交給對方"],
+          ["我無所謂。", "I do not care.", "注意語氣，對熟人用較自然"],
+          ["我都可以。", "Either is fine.", "二選一時表示「兩個都可以」"],
+          ["沒關係，別在意。", "Never mind.", "算了、沒關係的標準口語"],
+          ["別擔心。", "Do not worry.", "Do not 口語常縮讀為 Don't"],
+          ["太棒了！", "That is awesome!", "That is 常縮讀為 That's"],
+          ["真可惜。", "That is a shame.", "對壞消息表示遺憾"],
+          ["難怪！", "No wonder!", "恍然大悟時的反應"],
+          ["我也一樣。", "Me too.", "附和正面陳述"],
+          ["我也沒有。", "Me neither.", "附和否定陳述"],
+          ["稍等一下。", "Just a moment.", "Just a 連讀成 Jus-ta"],
+          ["等一下。", "Hold on.", "請對方暫停或稍等"],
+          ["讓我看看。", "Let me see.", "思考或查看時的發語詞"],
+          ["我想想看。", "Let me think.", "think 咬舌發 /θ/"],
+          ["你說得對。", "You are right.", "You are 常縮讀為 You're"],
+          ["我完全同意。", "I totally agree.", "totally 加強語氣"],
+          ["差不多是這樣。", "Pretty much.", "口語常用表示「大致上沒錯」"],
+          ["一點也不。", "Not at all.", "Not at all 連讀成 No-da-tall"],
+          ["絕對沒問題。", "Definitely!", "重音在第一音節 def-"],
+          ["也許吧。", "Maybe.", "表示不確定"],
+          ["很有可能。", "Probably.", "重音在第一音節 prob-"],
+          ["我保證。", "I promise.", "promise 重音在 prom-"],
+          ["放輕鬆。", "Take it easy.", "Take it 連讀成 Ta-kit"],
+          ["加油！", "You got this!", "美式最暖心的鼓勵短語"],
+          ["干得好！", "Good job!", "稱讚別人表現出色"],
+          ["太厲害了！", "Way to go!", "Way to 連讀成 Way-da"],
+          ["謝謝提醒。", "Good point.", "稱讚對方提出好觀點"],
+          ["我懂了。", "Got it.", "收到、明白的簡潔回應"],
+          ["我了解你的意思。", "I see.", "傾聽時表示理解"],
+          ["天啊！", "Oh my gosh!", "驚訝時的口頭禪"],
+          ["真幸運！", "Lucky you!", "羨慕對方好運時使用"],
+          ["真倒楣。", "Bad luck.", "同情對方遇到倒楣事"],
+          ["差不多了。", "Almost done.", "工作或事情快完成時說"],
+          ["就這樣吧。", "That is it.", "表示「全部就這些/結束了」"],
+          ["還差得遠呢。", "Not even close.", "猜錯或差距很大時使用"],
+          ["說得好！", "Well said!", "讚美對方講得非常貼切"],
+          ["別急，慢慢來。", "No rush.", "告訴對方不用趕時間"],
+          ["一言為定！", "It is a deal!", "口語常說 Deal!"],
+          ["走吧，出發！", "Let us go!", "Let us 縮讀成 Let's"]
+        ]
+      },
+      {
+        id: "beg4",
+        name: "4. 請求幫忙與道謝",
+        items: [
+          ["非常感謝你。", "Thank you very much.", "正式又真誠的道謝"],
+          ["太感謝了！", "Thanks a lot!", "Thanks a 連讀成 Thank-sa"],
+          ["我很感激。", "I appreciate it.", "appreciate it 連讀"],
+          ["不客氣。", "You are welcome.", "最標準的禮貌回應"],
+          ["小事一樁。", "My pleasure.", "非常樂意效勞"],
+          ["你可以幫我嗎？", "Can you help me?", "Can you 連讀順暢"],
+          ["請幫我一個忙。", "Do me a favor.", "me a 連讀"],
+          ["借過一下。", "Excuse me.", "在人群中借過或引起注意"],
+          ["真不好意思。", "I am so sorry.", "表達誠摯道歉"],
+          ["是我的錯。", "My bad.", "輕鬆口語承認小失誤"],
+          ["請再說一次。", "Say that again?", "沒聽清楚請對方重複"],
+          ["請講慢一點。", "Speak slower, please.", "請對方放慢語速"],
+          ["可以幫我拍照嗎？", "Take a picture, please?", "Take a 連讀成 Ta-ka"],
+          ["可以借我筆嗎？", "Can I borrow a pen?", "borrow 意為「借入」"],
+          ["幫我開一下門。", "Hold the door, please.", "請前面的人幫忙擋一下門"],
+          ["幫我看一下東西。", "Watch my bag, please.", "暫時離開請人幫忙留意包包"],
+          ["可以給我一張紙巾嗎？", "Give me a napkin.", "Give me 口語常唸 Gimme"],
+          ["請幫我簽個名。", "Sign here, please.", "Sign 的 g 不發音"],
+          ["別客氣，儘管拿。", "Help yourself.", "招待客人自己取用食物飲料"],
+          ["請原諒我。", "Forgive me.", "Forgive 重音在 -give"],
+          ["謝謝你的耐心。", "Thanks for your patience.", "patience 重音在 pa-"],
+          ["謝謝你的時間。", "Thanks for your time.", "結束面談或討論時的道謝"],
+          ["麻煩你了。", "Sorry to trouble you.", "客氣表示打擾對方"],
+          ["你可以教我嗎？", "Can you teach me?", "teach 長母音 /iː/"],
+          ["你可以指給我看嗎？", "Can you show me?", "show me 展示給我看"],
+          ["幫我拿一下這個。", "Hold this for me.", "請人暫時幫忙拿物品"],
+          ["幫我遞一下鹽巴。", "Pass the salt, please.", "餐桌上請人遞調味料"],
+          ["可以開燈嗎？", "Turn on the light.", "Turn on 連讀成 Tur-non"],
+          ["可以關燈嗎？", "Turn off the light.", "Turn off 連讀成 Tur-noff"],
+          ["把音量調大一點。", "Turn it up.", "Turn it up 三字連讀"],
+          ["把音量調小一點。", "Turn it down.", "Turn it down 連讀"],
+          ["請幫我關門。", "Close the door, please.", "close 尾音發 /z/"],
+          ["請幫我打開窗戶。", "Open the window, please.", "window 雙音節"],
+          ["幫我叫醒我。", "Wake me up.", "Wake me up 連讀"],
+          ["提醒我一下。", "Remind me later.", "remind 重音在 -mind"],
+          ["帶我一起去。", "Take me with you.", "with you 連讀自然"],
+          ["等我一下！", "Wait for me!", "Wait for 連讀"],
+          ["別管我，我自己來。", "Leave me alone.", "想獨處或自己處理時使用"],
+          ["放手讓我試試。", "Let me try.", "Let me 連讀成 Lemme"],
+          ["需要我幫忙嗎？", "Need a hand?", "give/need a hand 意為「幫忙」"],
+          ["讓我來幫你。", "Let me help you.", "主動伸出援手"],
+          ["隨時告訴我。", "Let me know.", "有消息請通知我"],
+          ["謝謝你的好意。", "That is very kind.", "稱讚對方人很好"],
+          ["你救了我一命！", "You saved my life!", "誇飾感謝對方幫了大忙"],
+          ["真不知該怎麼謝你。", "I owe you one.", "口語意為「我欠你一個人情」"],
+          ["沒事的，別放在心上。", "Forget about it.", "Forget about 連讀"],
+          ["一切都沒問題的。", "It is all good.", "It's all good 非常道地"],
+          ["我很抱歉讓你久等。", "Sorry I am late.", "遲到時的簡短道歉"],
+          ["感謝你的體諒。", "Thanks for understanding.", "understanding 重音在 -stand-"],
+          ["有你真好。", "You are the best!", "誇獎對方最棒了"]
+        ]
+      },
+      {
+        id: "beg5",
+        name: "5. 詢問與確認資訊",
+        items: [
+          ["這是什麼？", "What is this?", "What is 縮讀為 What's"],
+          ["那是什麼？", "What is that?", "that 咬舌發 /ðæt/"],
+          ["發生什麼事了？", "What happened?", "happened 尾音 ed 發 /d/"],
+          ["你在做什麼？", "What are you doing?", "What are 連讀成 Wha-der"],
+          ["你說什麼意思？", "What do you mean?", "What do you 連讀超常用"],
+          ["這個英文怎麼說？", "How do you say this?", "學英文必備問句"],
+          ["這個字怎麼拼？", "How do you spell it?", "spell it 連讀成 spe-lit"],
+          ["這是誰的？", "Whose is this?", "Whose 與 Who's 同音"],
+          ["他在哪裡？", "Where is he?", "Where is 縮讀為 Where's"],
+          ["洗手間在哪裡？", "Where is the restroom?", "美式禮貌問廁所多用 restroom"],
+          ["你來自哪裡？", "Where are you from?", "Where are 連讀"],
+          ["你住在哪裡？", "Where do you live?", "live 短母音 /ɪ/"],
+          ["為什麼不行？", "Why not?", "反問「何不呢？」或「為什麼不行？」"],
+          ["真的嗎？", "Is that true?", "確認消息是否屬實"],
+          ["你確定嗎？", "Are you sure?", "sure 發 /ʃʊr/"],
+          ["你準備好了嗎？", "Are you ready?", "ready 重音在 read-"],
+          ["現在幾點了？", "What time is it?", "time is it 連讀成 ti-mi-zit"],
+          ["今天幾號？", "What is the date?", "date 長母音 /eɪ/"],
+          ["今天星期幾？", "What day is it?", "day is it 連讀"],
+          ["哪一個比較好？", "Which one is better?", "Which one 連讀"],
+          ["你幾歲？", "How old are you?", "old are 連讀成 ol-dar"],
+          ["有多遠？", "How far is it?", "far is it 連讀成 fa-ri-zit"],
+          ["要花多久時間？", "How long does it take?", "long does it 連讀"],
+          ["有幾個？", "How many are there?", "many 接可數名詞"],
+          ["還有剩嗎？", "Is there any left?", "there any 連讀"],
+          ["這裡有 Wi-Fi 嗎？", "Is there Wi-Fi here?", "問網路必備"],
+          ["密碼是什麼？", "What is the password?", "password 密碼"],
+          ["這是免費的嗎？", "Is this free?", "free 免費的"],
+          ["這可以吃嗎？", "Is this edible?", "edible 可食用的"],
+          ["這是你的嗎？", "Is this yours?", "yours 名詞性所有格不加撇號"],
+          ["你有空嗎？", "Are you free?", "free 在此指「有空閒」"],
+          ["你在忙嗎？", "Are you busy?", "busy 發音為 /ˈbɪzi/"],
+          ["你聽得到我嗎？", "Can you hear me?", "hear 長母音 /ɪr/"],
+          ["你懂我的意思嗎？", "Do you get it?", "get it 連讀成 ge-dit"],
+          ["你有在聽嗎？", "Are you listening?", "listening 的 t 不發音"],
+          ["這是什麼味道？", "What is that smell?", "smell 氣味"],
+          ["這要怎麼用？", "How does this work?", "詢問機器或物品用法"],
+          ["它壞掉了嗎？", "Is it broken?", "broken 壞掉的"],
+          ["有什麼問題嗎？", "Is something wrong?", "關心狀況是否不對勁"],
+          ["誰在敲門？", "Who is at the door?", "Who's at 連讀"],
+          ["你在找什麼？", "What are you looking for?", "look for 尋找"],
+          ["你喜歡哪一種？", "Which kind do you like?", "Which kind 連讀"],
+          ["我們到哪裡了？", "Where are we now?", "確認目前位置"],
+          ["這班車對嗎？", "Is this the right bus?", "right 在此指「正確的」"],
+          ["我這樣說對嗎？", "Did I say it right?", "請人確認英文說法"],
+          ["可以這樣做嗎？", "Is this allowed?", "allowed 允許"],
+          ["有誰在嗎？", "Is anybody here?", "anybody 任何人"],
+          ["你剛剛說什麼？", "What did you say?", "did you 連讀常發 /dɪdʒu/"],
+          ["這代表什麼？", "What does this mean?", "詢問字義或符號意義"],
+          ["一切都清楚了嗎？", "Does that make sense?", "確認對方是否聽懂"]
+        ]
+      },
+      {
+        id: "beg6",
+        name: "6. 時間與日常動作",
+        items: [
+          ["我起床了。", "I am awake.", "awake 重音在 -wake"],
+          ["該起床了。", "Time to wake up.", "wake up 連讀成 wa-kup"],
+          ["我去刷牙。", "I brush my teeth.", "teeth 咬舌發 /θ/"],
+          ["我去洗個澡。", "I take a shower.", "take a 連讀成 ta-ka"],
+          ["我出門上班了。", "I am leaving for work.", "leave for + 地點 表示「動身前往」"],
+          ["我在路上了。", "I am on my way.", "超實用的「我正在過去的路上」"],
+          ["我快到了。", "I am almost there.", "almost 幾乎、快要"],
+          ["我到家了。", "I am home.", "簡潔宣布回到家"],
+          ["我開始工作了。", "I am starting work.", "starting 重音在 star-"],
+          ["我在開會。", "I am in a meeting.", "in a 連讀成 i-na"],
+          ["我休息一下。", "I am taking a break.", "take a break 休息片刻"],
+          ["我下班了。", "I am off work.", "off work 下班"],
+          ["我去看電視。", "I watch TV.", "watch 尾音 /tʃ/"],
+          ["我在滑手機。", "I am on my phone.", "be on one's phone 意為「在用手機」"],
+          ["我在聽音樂。", "I am listening to music.", "listening 的 t 不發音"],
+          ["我在看書。", "I am reading a book.", "reading a 連讀"],
+          ["我去運動。", "I am going to exercise.", "exercise 重音在第一音節 ex-"],
+          ["我去散步。", "I am going for a walk.", "for a 連讀"],
+          ["我去買菜。", "I am grocery shopping.", "grocery shopping 採買日用品食材"],
+          ["我在煮飯。", "I am cooking dinner.", "cooking 尾音輕唸"],
+          ["我在打掃房間。", "I am cleaning my room.", "cleaning 重音在 clean"],
+          ["我在洗衣服。", "I am doing laundry.", "do laundry 洗衣服"],
+          ["我去倒垃圾。", "I take out the trash.", "take out 連讀"],
+          ["我該去睡覺了。", "Time for bed.", "睡前常用短句"],
+          ["我馬上回來。", "I will be right back.", "I will 常縮讀成 I'll"],
+          ["現在就做。", "Do it now.", "Do it 連讀成 Doo-wit"],
+          ["等一下再做。", "Do it later.", "later 晚一點"],
+          ["快一點！", "Hurry up!", "Hurry up 連讀成 Hur-ry-up"],
+          ["慢慢來。", "Take your time.", "不著急、慢慢來"],
+          ["我遲到了。", "I am running late.", "running late 快遲到了"],
+          ["我們準時到了。", "We are on time.", "on time 準時"],
+          ["時間到了。", "Time is up.", "Time is up 連讀成 Ti-mi-zup"],
+          ["時間過得真快。", "Time flies.", "flies 尾音發 /z/"],
+          ["還早呢。", "It is still early.", "early 發 /ˈɜːrli/"],
+          ["已經很晚了。", "It is getting late.", "getting late 漸漸晚了"],
+          ["每天都一樣。", "Every single day.", "single 加強「每一天」"],
+          ["偶爾一次。", "Once in a while.", "Once in a 連讀成 Wun-si-na"],
+          ["一直都是這樣。", "All the time.", "意為「總是、一直」"],
+          ["從現在開始。", "From now on.", "now on 連讀成 no-won"],
+          ["就在剛剛。", "Just now.", "剛才發生的事"],
+          ["越快越好。", "As soon as possible.", "常見縮寫 ASAP"],
+          ["我每天早起。", "I wake up early.", "wake up 連讀"],
+          ["我昨晚熬夜了。", "I stayed up late.", "stayed up 連讀"],
+          ["我午休小睡了一下。", "I took a nap.", "took a 連讀成 too-ka"],
+          ["我把手機充電。", "I am charging my phone.", "charge 充電"],
+          ["我關掉鬧鐘了。", "I turned off my alarm.", "turned off 連讀"],
+          ["我鎖好門了。", "I locked the door.", "locked 尾音 ed 發 /t/"],
+          ["我正在等車。", "I am waiting for the bus.", "wait for 等待"],
+          ["我們開始吧！", "Let us get started!", "get started 開始動手"],
+          ["今天先到這裡。", "Let us call it a day.", "call it a day 收工、今天到此為止"]
+        ]
+      },
+      {
+        id: "beg7",
+        name: "7. 吃飯點餐與飲料",
+        items: [
+          ["請給我菜單。", "Menu, please.", "最簡潔禮貌的要菜單方式"],
+          ["我要點餐了。", "I am ready to order.", "ready to 連讀"],
+          ["我要這個。", "I will take this.", "指著菜單點餐最實用"],
+          ["內用。", "For here.", "速食店或咖啡廳回答內用"],
+          ["外帶。", "To go.", "速食店或咖啡廳回答外帶"],
+          ["買單，謝謝。", "Check, please.", "美式餐廳結帳標準用語"],
+          ["分開結帳可以嗎？", "Split the bill?", "AA制分開付帳"],
+          ["這頓我請客。", "It is on me.", "It's on me 我請客"],
+          ["一杯水，謝謝。", "Water, please.", "餐廳要水喝"],
+          ["我要冰美式。", "Iced Americano, please.", "點冰美式咖啡"],
+          ["我要熱拿鐵。", "Hot latte, please.", "latte 重音在第一音節 la-"],
+          ["不要加冰塊。", "No ice, please.", "去冰"],
+          ["少冰，謝謝。", "Less ice, please.", "少冰"],
+          ["不要加糖。", "No sugar, please.", "無糖"],
+          ["微糖就好。", "A little sugar, please.", "微糖"],
+          ["請給我吸管。", "A straw, please.", "straw 吸管"],
+          ["請給我餐巾紙。", "Some napkins, please.", "napkins 餐巾紙"],
+          ["這個會辣嗎？", "Is it spicy?", "spicy 辣的"],
+          ["不要太辣。", "Not too spicy.", "微辣/不要太辣"],
+          ["不要加香菜。", "No cilantro, please.", "cilantro 香菜"],
+          ["不要加洋蔥。", "No onions, please.", "onions 洋蔥"],
+          ["我吃素。", "I am vegetarian.", "vegetarian 素食者"],
+          ["我對花生過敏。", "No peanuts, allergy.", "簡短表達過敏忌口"],
+          ["這超好吃的！", "This is delicious!", "delicious 重音在 -li-"],
+          ["味道真棒！", "It tastes great!", "tastes 尾音清唸"],
+          ["有點太鹹了。", "It is too salty.", "salty 鹹的"],
+          ["有點太甜了。", "It is too sweet.", "sweet 甜的"],
+          ["剛好，很完美。", "It is just right.", "just right 剛剛好"],
+          ["可以幫我打包嗎？", "To-go box, please?", "向店員要外帶餐盒"],
+          ["可以續杯嗎？", "Can I get a refill?", "refill 續杯"],
+          ["我們開動吧！", "Let us eat!", "開飯前招呼大家"],
+          ["祝用餐愉快！", "Enjoy your meal!", "服務生或主人常用祝福"],
+          ["乾杯！", "Cheers!", "舉杯慶祝"],
+          ["我請你喝一杯。", "Let me buy you a drink.", "buy you a drink 請喝飲料/酒"],
+          ["你們有什麼推薦的？", "What do you recommend?", "recommend 推薦"],
+          ["我要今日特餐。", "I will have the special.", "special 特餐"],
+          ["牛排要五分熟。", "Medium, please.", "medium 五分熟"],
+          ["牛排要七分熟。", "Medium well, please.", "medium well 七分熟"],
+          ["全熟，謝謝。", "Well done, please.", "well done 全熟"],
+          ["我要加點一份薯條。", "Add fries, please.", "fries 薯條"],
+          ["醬汁分開放。", "Sauce on the side.", "on the side 另外放"],
+          ["可以刷卡嗎？", "Card okay?", "簡短詢問是否收信用卡"],
+          ["只收現金嗎？", "Cash only?", "詢問是否只收現金"],
+          ["不用找零了。", "Keep the change.", "把零錢當小費給對方"],
+          ["這杯是我的。", "This one is mine.", "辨認自己的飲料"],
+          ["再來一杯！", "Another one, please!", "再點一份/一杯"],
+          ["我還在看菜單。", "Still looking, thanks.", "店員來問點餐時請他稍等"],
+          ["你們幾點關門？", "When do you close?", "詢問打烊時間"],
+          ["需要排隊嗎？", "Is there a line?", "line 排隊人龍"],
+          ["吃飽了，謝謝款待！", "Great meal, thank you!", "用餐結束禮貌道謝"]
+        ]
+      },
+      {
+        id: "beg8",
+        name: "8. 購物與金錢價格",
+        items: [
+          ["這多少錢？", "How much is this?", "最基礎詢價句"],
+          ["那個多少錢？", "How much is that?", "指遠一點的商品詢價"],
+          ["太貴了吧！", "That is too expensive!", "expensive 重音在 -pen-"],
+          ["好划算喔！", "What a great deal!", "deal 意為「划算交易」"],
+          ["有在打折嗎？", "Is this on sale?", "on sale 特價中"],
+          ["我只是隨便看看。", "Just looking, thanks.", "婉拒店員過度推銷"],
+          ["我可以試穿嗎？", "Can I try this on?", "try on 試穿"],
+          ["試衣間在哪裡？", "Where are the fitting rooms?", "fitting room 試衣間"],
+          ["有大一點的尺寸嗎？", "Any larger size?", "larger 更大的"],
+          ["有小一點的尺寸嗎？", "Any smaller size?", "smaller 更小的"],
+          ["有其他顏色嗎？", "Any other colors?", "other colors 其他顏色"],
+          ["這件很適合你。", "It looks great on you.", "look good on you 穿在你身上很好看"],
+          ["太緊了。", "It is too tight.", "tight 緊的"],
+          ["太鬆了。", "It is too loose.", "loose 鬆的"],
+          ["尺寸剛剛好。", "It fits perfectly.", "fit 合身"],
+          ["我要買這個。", "I will take it.", "決定購買"],
+          ["我再考慮看看。", "I will think about it.", "禮貌離開不買"],
+          ["有新的嗎？", "Do you have a new one?", "想拿架上新品而非展示品"],
+          ["已經賣完了。", "It is sold out.", "sold out 售罄"],
+          ["有現貨嗎？", "Is it in stock?", "in stock 有現貨"],
+          ["可以便宜一點嗎？", "Any discount?", "簡短問有沒有折扣"],
+          ["買一送一嗎？", "Buy one get one?", "口語簡稱 BOGO"],
+          ["有含稅嗎？", "Does that include tax?", "include tax 含稅"],
+          ["需要購物袋嗎？", "Need a bag?", "店員結帳常問"],
+          ["請給我收據。", "Receipt, please.", "receipt 的 p 不發音"],
+          ["我可以退貨嗎？", "Can I return this?", "return 退貨"],
+          ["我可以換貨嗎？", "Can I exchange this?", "exchange 換貨"],
+          ["這個壞掉了。", "This is damaged.", "damaged 受損的"],
+          ["有保固嗎？", "Is there a warranty?", "warranty 保固"],
+          ["可以禮物包裝嗎？", "Gift wrap, please?", "gift wrap 禮物包裝"],
+          ["刷卡還是付現？", "Card or cash?", "結帳店員常問"],
+          ["我付現金。", "I will pay cash.", "pay cash 付現"],
+          ["我刷卡。", "I will pay by card.", "pay by card 刷卡"],
+          ["可以用 Apple Pay 嗎？", "Do you take Apple Pay?", "take 在此指「接受某種付款」"],
+          ["可以幫我找開大鈔嗎？", "Can you break this?", "break 意為「把大鈔找開」"],
+          ["我沒帶零錢。", "I have no change.", "change 零錢"],
+          ["我超出預算了。", "Over my budget.", "budget 預算"],
+          ["這很值得。", "It is worth it.", "worth it 值得"],
+          ["不值得這個價錢。", "Not worth it.", "不划算"],
+          ["在哪裡結帳？", "Where do I pay?", "尋找結帳櫃檯"],
+          ["請在這裡感應刷卡。", "Tap your card here.", "tap 感應付款"],
+          ["請輸入密碼。", "Enter your PIN.", "PIN 刷卡密碼"],
+          ["交易成功了。", "It went through.", "go through 刷卡通過"],
+          ["刷卡沒過耶。", "My card declined.", "declined 被拒絕"],
+          ["一共多少錢？", "What is the total?", "total 總金額"],
+          ["我們平分吧。", "Let us go fifty-fifty.", "fifty-fifty 一人一半"],
+          ["我還你錢。", "I will pay you back.", "pay someone back 還錢"],
+          ["你欠我十塊錢。", "You owe me ten bucks.", "bucks 美式口語「塊錢」"],
+          ["免費贈送的。", "It is free of charge.", "free of charge 免費"],
+          ["謝謝惠顧！", "Thank you for shopping!", "店員道謝"]
+        ]
+      },
+      {
+        id: "beg9",
+        name: "9. 出門交通與方向",
+        items: [
+          ["我迷路了。", "I am lost.", "求助第一句"],
+          ["請問車站在哪？", "Where is the station?", "station 車站"],
+          ["一直直走。", "Go straight ahead.", "straight ahead 一直往前"],
+          ["在路口左轉。", "Turn left at the corner.", "turn left 左轉"],
+          ["在紅綠燈右轉。", "Turn right at the light.", "the light 指紅綠燈"],
+          ["就在你左邊。", "It is on your left.", "on your left 在你左側"],
+          ["就在你右邊。", "It is on your right.", "on your right 在你右側"],
+          ["就在對面。", "It is across the street.", "across the street 馬路對面"],
+          ["就在隔壁。", "It is next door.", "next door 隔壁"],
+          ["離這裡很近。", "It is very close.", "close 發 /kloʊs/（形容詞「近的」）"],
+          ["離這裡很遠。", "It is pretty far.", "pretty far 相當遠"],
+          ["走路能到嗎？", "Is it walking distance?", "walking distance 步行可達距離"],
+          ["走路大概要五分鐘。", "About five minutes away.", "minutes away 幾分鐘路程"],
+          ["我要去機場。", "To the airport, please.", "搭計程車告訴司機目的地"],
+          ["請在這裡停車。", "Stop right here, please.", "請司機停車"],
+          ["在前面放我下車。", "Drop me off ahead.", "drop off 讓某人下車"],
+          ["這班車有到市中心嗎？", "Does this go downtown?", "downtown 市中心"],
+          ["我要在哪裡下車？", "Where do I get off?", "get off 下車"],
+          ["下一站到了嗎？", "Is the next stop mine?", "確認下一站"],
+          ["我坐過站了。", "I missed my stop.", "miss one's stop 坐過站"],
+          ["我要買一張車票。", "One ticket, please.", "買單張票"],
+          ["單程還是來回？", "One-way or round-trip?", "售票員常問"],
+          ["我要來回票。", "Round-trip, please.", "round-trip 來回票"],
+          ["幾號月台？", "Which platform?", "platform 月台"],
+          ["火車誤點了。", "The train is delayed.", "delayed 延誤"],
+          ["班車準時。", "The train is on time.", "on time 準時"],
+          ["我們塞車了。", "We are stuck in traffic.", "stuck in traffic 塞在車陣中"],
+          ["這裡可以停車嗎？", "Can I park here?", "park 停車"],
+          ["這裡禁止停車。", "No parking here.", "禁止停車"],
+          ["請繫好安全帶。", "Buckle up, please.", "buckle up 繫安全帶"],
+          ["加滿油，謝謝。", "Fill it up, please.", "加油站加滿"],
+          ["輪胎沒氣了。", "The tire is flat.", "flat tire 爆胎/沒氣"],
+          ["車子拋錨了。", "The car broke down.", "break down 拋錨"],
+          ["往北走。", "Head north.", "head + 方位 朝某方向走"],
+          ["往南走。", "Head south.", "south 咬舌發 /θ/"],
+          ["過這座橋。", "Cross the bridge.", "bridge 橋"],
+          ["穿過公園。", "Go through the park.", "through 穿過"],
+          ["沿著這條路走。", "Follow this road.", "follow 沿著"],
+          ["在第一個路口轉彎。", "Take the first turn.", "第一個轉彎處"],
+          ["繞一圈回來。", "Make a U-turn.", "U-turn 迴轉"],
+          ["前面是死路。", "It is a dead end.", "dead end 死胡同"],
+          ["我們走錯路了。", "We went the wrong way.", "wrong way 走錯方向"],
+          ["打開導航看看。", "Check the GPS.", "GPS 導航"],
+          ["叫一輛 Uber 吧。", "Let us get an Uber.", "叫網約車"],
+          ["車子已經到了。", "The ride is here.", "ride 在口語常指叫來的車"],
+          ["我要辦理登機。", "I need to check in.", "check in 報到/入住"],
+          ["登機門在哪裡？", "Where is the gate?", "gate 登機門"],
+          ["我要靠窗座位。", "Window seat, please.", "window seat 靠窗位"],
+          ["我要走道座位。", "Aisle seat, please.", "aisle 的 s 不發音"],
+          ["祝旅途愉快！", "Have a nice flight!", "祝飛行愉快"]
+        ]
+      },
+      {
+        id: "beg10",
+        name: "10. 簡單社交與意見",
+        items: [
+          ["你叫什麼名字？", "What is your name?", "認識新朋友第一句"],
+          ["你可以叫我 Alex。", "Call me Alex.", "介紹自己的英文名字"],
+          ["你是做什麼工作的？", "What do you do?", "美式詢問職業最自然說法"],
+          ["我是工程師。", "I am an engineer.", "engineer 重音在最後 -neer"],
+          ["我是學生。", "I am a student.", "student 重音在 stu-"],
+          ["你喜歡台灣嗎？", "Do you like Taiwan?", "和外國朋友聊天常用"],
+          ["我超愛這裡的！", "I love it here!", "熱情讚美某個地方"],
+          ["你週末過得怎樣？", "How was your weekend?", "週一寒暄必備"],
+          ["過得很棒！", "It was great!", "簡潔正面回應"],
+          ["你有什麼興趣？", "What are your hobbies?", "hobbies 興趣嗜好"],
+          ["我喜歡旅行。", "I love traveling.", "traveling 旅行"],
+          ["我喜歡看電影。", "I enjoy watching movies.", "enjoy + V-ing"],
+          ["你養狗嗎？", "Do you have a dog?", "聊寵物破冰"],
+          ["我是貓派。", "I am a cat person.", "cat person 愛貓人士"],
+          ["你今天穿搭好好看！", "I love your outfit!", "讚美對方穿著"],
+          ["你的鞋子好帥！", "Cool shoes!", "美式簡短真誠誇獎"],
+          ["你英文說得真好！", "Your English is great!", "誇獎對方語言能力"],
+          ["謝謝，我還在學。", "Thanks, I am still learning.", "謙虛自然回應"],
+          ["我們加個好友吧。", "Let us keep in touch.", "交換聯絡方式"],
+          ["你有 IG 嗎？", "Are you on Instagram?", "詢問社群帳號"],
+          ["這主意太棒了！", "That is a great idea!", "讚賞對方的點子"],
+          ["我不確定這行不行。", "I am not sure.", "委婉保留意見"],
+          ["我反對這個做法。", "I disagree.", "disagree 不同意"],
+          ["這樣好多了！", "That is much better!", "比較後覺得更好"],
+          ["還不夠好。", "Not good enough.", "enough 尾音 gh 發 /f/"],
+          ["太完美了！", "It is perfect!", "perfect 重音在 per-"],
+          ["這很公平。", "That is fair.", "fair 公平合理的"],
+          ["這不公平！", "That is not fair!", "表達不滿"],
+          ["真有趣！", "That is interesting!", "interesting 常唸成三音節 in-tres-ting"],
+          ["真無聊。", "That is boring.", "形容事物無聊用 boring"],
+          ["太瘋狂了吧！", "That is crazy!", "crazy 瘋狂、不可思議"],
+          ["真可愛！", "How cute!", "看到小孩或寵物時說"],
+          ["太好笑了！", "That is hilarious!", "hilarious 意為「爆笑的」"],
+          ["真令人驚豔！", "That is amazing!", "amazing 令人驚嘆"],
+          ["我不喜歡這個。", "I do not like this.", "直接表達喜好"],
+          ["我超愛這個！", "I love this!", "表達強烈喜愛"],
+          ["我不在乎。", "I do not mind.", "比較客氣的「我不介意」"],
+          ["隨便啦。", "Whatever.", "語氣隨興（注意場合）"],
+          ["你覺得呢？", "What do you think?", "詢問對方意見"],
+          ["我也是這麼想。", "Great minds think alike.", "幽默表示「英雄所見略同」"],
+          ["別生氣了。", "Do not be mad.", "安撫朋友情緒"],
+          ["冷靜一點。", "Calm down.", "calm 的 l 不發音"],
+          ["振作起來！", "Cheer up!", "鼓勵心情低落的朋友"],
+          ["別放棄！", "Do not give up!", "give up 放棄"],
+          ["你可以的！", "You can do it!", "經典加油句"],
+          ["祝你好運！", "Best of luck!", "Best of 連讀成 Bes-tov"],
+          ["恭喜你！", "Congratulations!", "congratulations 重音在 -la-"],
+          ["生日快樂！", "Happy birthday!", "birthday 咬舌發 /θ/"],
+          ["新年快樂！", "Happy New Year!", "節日祝福"],
+          ["跟你聊天很開心！", "Great talking to you!", "結束聊天溫暖結語"]
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 題庫 2：進階實用 500 題（完整保留原版 10 大主題 × 50 句）
+     * ============================================================================
+     */
+    const ADVANCED_CATEGORIES = [
+      {
+        id: "adv1",
+        name: "1. 日常寒暄與情緒表達",
+        items: [
+          ["我感覺冷。", "I feel cold.", "feel cold 連讀自然，尾音 d 輕聲帶過"],
+          ["好久不見！", "Long time no see!", "超道地美式口語打招呼，語調上揚"],
+          ["我有點累了。", "I'm getting a little tired.", "getting a 連讀成 gettin' a"],
+          ["這太棒了！", "That's awesome!", "awesome 重音在第一音節 aw-"],
+          ["你最近過得怎麼樣？", "How have you been?", "口語常縮讀成 How've you been?"],
+          ["還不錯，老樣子。", "Not bad, same as usual.", "same as 連讀，語氣輕鬆自然"],
+          ["我超期待的！", "I'm really looking forward to it!", "forward to it 連讀成 forward to-wit"],
+          ["別擔心，沒事的。", "Don't worry, it's all good.", "it's all good 是美式日常高頻安慰語"],
+          ["我快餓死了。", "I'm starving.", "比 I'm very hungry 更地道口語"],
+          ["我吃超飽的。", "I'm stuffed.", "吃飽喝足時最常用的口語表達"],
+          ["真是太感謝你了！", "I really appreciate it!", "appreciate 重音在第二音節 -pre-"],
+          ["別客氣，小事一樁。", "No problem at all.", "at all 連讀成 a-tall"],
+          ["我今天心情超好。", "I'm in a great mood today.", "in a 連讀，mood 發長音 /uː/"],
+          ["我有點緊張。", "I'm a little nervous.", "nervous 尾音 -vous 輕唸 /vəs/"],
+          ["這讓我很驚訝。", "That surprised me.", "surprised 尾音 ed 發 /d/ 與 me 連讀"],
+          ["你還好嗎？看起來臉色不太好。", "Are you okay? You look a bit pale.", "look a bit 連讀"],
+          ["我只是有點想睡覺。", "I'm just a bit sleepy.", "just a 連讀成 jus-ta"],
+          ["真是太可惜了。", "That's a shame.", "也可以說 What a pity! 但 That's a shame 更美式"],
+          ["我完全同意你的看法。", "I couldn't agree more.", "字面「不能再同意更多」即「完全同意」"],
+          ["你一定是在開玩笑吧！", "You've got to be kidding me!", "口語常說 You gotta be kidding me!"],
+          ["我鬆了一口氣。", "What a relief!", "What a 連讀成 Wha-da"],
+          ["我對這件事很感興趣。", "I'm really into this.", "be into something 表示「對⋯很著迷/有興趣」"],
+          ["我覺得有點無聊。", "I'm kind of bored.", "kind of 口語常縮讀成 kinda"],
+          ["他今天看起來很沮喪。", "He looks pretty down today.", "down 在口語中常指「心情低落」"],
+          ["別太放在心上。", "Don't take it personally.", "take it 連讀成 ta-kit"],
+          ["我快崩潰了。", "I'm stressed out.", "stressed out 連讀成 stress-tout"],
+          ["這聽起來好療癒。", "That sounds so relaxing.", "sounds so 兩個 s 音合併"],
+          ["我為你感到驕傲！", "I'm so proud of you!", "proud of 連讀成 proud-ov"],
+          ["不好意思讓你久等了。", "Sorry to keep you waiting.", "keep you 連讀順暢"],
+          ["一切都會順利的。", "Everything will work out fine.", "work out 在此指「事情順利解決」"],
+          ["我今天沒什麼精神。", "I feel a bit sluggish today.", "sluggish 形容「懶洋洋、提不起勁」"],
+          ["你人真好！", "That's so sweet of you!", "sweet of 連讀成 swee-dov"],
+          ["我完全搞混了。", "I'm totally confused.", "totally 強調語氣，重音在第一音節"],
+          ["這太令人沮喪了。", "That's so frustrating.", "frustrating 形容「讓人挫折無奈的」"],
+          ["我好想家。", "I'm feeling homesick.", "homesick 為複合字，重音在 home"],
+          ["你今天氣色很好耶！", "You look great today!", "真誠稱讚對方外觀的萬用句"],
+          ["我有點感冒了。", "I think I'm catching a cold.", "catch a cold 連讀成 cat-chin a cold"],
+          ["我快熱暈了。", "I'm burning up.", "形容「感覺非常熱」的道地說法"],
+          ["真是鬆了口氣，終於結束了。", "Thank goodness it's over.", "goodness it's 連讀"],
+          ["我對自己很失望。", "I'm disappointed in myself.", "disappointed in 連讀"],
+          ["別生氣了啦。", "Come on, don't be mad.", "Come on 語氣要柔和帶安撫感"],
+          ["我現在腦袋一片空白。", "My mind just went blank.", "go blank 表示「腦袋一片空白」"],
+          ["這真是個好消息！", "That's wonderful news!", "news 為不可數名詞，不加 a"],
+          ["我有點頭暈。", "I feel a little dizzy.", "dizzy 重音在 diz-"],
+          ["保重身體喔！", "Take good care of yourself!", "care of 連讀成 ca-rov"],
+          ["很高興認識你。", "It's nice to meet you.", "meet you 連讀常帶出 /tʃ/ 音"],
+          ["祝你有美好的一天！", "Have a great day!", "Have a 連讀成 Ha-va"],
+          ["晚安，做個好夢。", "Good night, sweet dreams.", "sweet dreams 尾音 s 輕唸"],
+          ["週末愉快！", "Have a wonderful weekend!", "wonderful 重音在第一音節"],
+          ["保持聯絡喔！", "Keep in touch!", "Keep in 連讀成 Kee-pin"]
+        ]
+      },
+      {
+        id: "adv2",
+        name: "2. 高頻口語連接詞與萬用句型",
+        items: [
+          ["老實說⋯", "To be honest...", "口語開頭超常用，honest 的 h 不發音"],
+          ["看情況而定。", "It depends.", "萬用回答，後面可接 on + 名詞"],
+          ["這很有道理。", "That makes sense.", "makes sense 兩個 s 連成一個音"],
+          ["順便一提⋯", "By the way...", "轉換話題最自然的連接語"],
+          ["換句話說⋯", "In other words...", "In other 連讀成 I-nother"],
+          ["老實跟你說吧。", "To tell you the truth...", "tell you 連讀順暢"],
+          ["我也是這麼想的。", "That's what I thought.", "what I 連讀成 wha-dai"],
+          ["管他的，隨便啦。", "Whatever.", "注意語氣，對熟人用輕鬆，對長輩慎用"],
+          ["無所謂，我都可以。", "I don't mind either way.", "mind either 連讀"],
+          ["基本上是這樣沒錯。", "Basically, yes.", "basically 口語常唸成 three syllables: ba-sic-ly"],
+          ["說到這個⋯", "Speaking of which...", "承接上一個話題的絕佳片語"],
+          ["總而言之⋯", "Long story short...", "長話短說時最地道的開場白"],
+          ["我突然想到⋯", "It just occurred to me that...", "occurred to 連讀"],
+          ["據我所知⋯", "As far as I know...", "As far as I 連讀非常緊密"],
+          ["不管怎樣，謝謝你。", "Anyway, thanks.", "Anyway 用於結束話題或轉折"],
+          ["這取決於你。", "It's up to you.", "up to 連讀，p 音輕化"],
+          ["我不是那個意思。", "That's not what I meant.", "not what I 連讀"],
+          ["難怪會這樣！", "No wonder!", "恍然大悟時的標準反應"],
+          ["別誤會我的意思。", "Don't get me wrong.", "解釋前先預防對方誤會的萬用句"],
+          ["這說來話長。", "It's a long story.", "It's a 連讀成 It-sa"],
+          ["我會考慮看看。", "I'll think about it.", "think about it 連讀成 thin-ka-bou-dit"],
+          ["我們走著瞧。", "We'll see.", "對未來結果持保留態度的常見回應"],
+          ["這不關你的事。", "It's none of your business.", "none of 連讀成 nu-nov，語氣較強硬"],
+          ["順其自然吧。", "Let's just go with the flow.", "go with the flow 形容「順應潮流/隨遇而安」"],
+          ["事實上⋯", "As a matter of fact...", "matter of 連讀成 ma-de-rov"],
+          ["在我看來⋯", "From my point of view...", "表達個人觀點的常用開頭"],
+          ["至少我們試過了。", "At least we tried.", "At least 尾音 t 幾乎不發音"],
+          ["與此同時⋯", "In the meantime...", "表示「在這段期間內」"],
+          ["一方面⋯另一方面⋯", "On one hand... on the other hand...", "分析利弊時非常實用"],
+          ["這完全看運氣。", "It's a matter of luck.", "matter of 連讀"],
+          ["我沒什麼概念。", "I have no idea.", "比 I don't know 更有口語感"],
+          ["我完全懂你的意思。", "I see what you mean.", "表示理解對方觀點的溫暖回應"],
+          ["講重點吧。", "Let's get to the point.", "get to 連讀成 ge-to"],
+          ["這根本不可能。", "There's no way.", "表示「絕無可能」的強烈口語"],
+          ["先別下定論。", "Don't jump to conclusions.", "jump to 連讀"],
+          ["我敢打賭⋯", "I bet...", "表示「我非常確定⋯」"],
+          ["到頭來，這才是最重要的。", "At the end of the day, that's what matters.", "At the end of the day 意為「歸根究底」"],
+          ["坦白講，我不太確定。", "Frankly, I'm not quite sure.", "quite sure 連讀"],
+          ["就我而言⋯", "As for me...", "輪到自己發表意見時使用"],
+          ["這簡直難以置信。", "It's too good to be true.", "形容「好到讓人不敢相信」"],
+          ["你說到重點了。", "You hit the nail on the head.", "習語：一針見血、說到點子上"],
+          ["別放在心上，沒什麼大不了的。", "Never mind, it's no big deal.", "no big deal 意為「沒什麼大不了」"],
+          ["既然如此⋯", "In that case...", "根據對方說的情況做推論"],
+          ["順帶一提，我剛想到一件事。", "Incidentally, I just remembered something.", "incidentally 較正式一點的「順便一提」"],
+          ["我們先達成共識吧。", "Let's get on the same page.", "on the same page 指「想法一致、有共識」"],
+          ["這只是時間早晚的問題。", "It's only a matter of time.", "only a 連讀"],
+          ["你別無選擇。", "You have no choice.", "choice 尾音 /s/ 清晰"],
+          ["我完全贊成。", "I'm all for it.", "all for it 連讀成 all fo-rit"],
+          ["這值得一試。", "It's worth a try.", "worth a 連讀成 wor-tha"],
+          ["凡事往好處想。", "Look on the bright side.", "Look on 連讀成 Loo-kon"]
+        ]
+      },
+      {
+        id: "adv3",
+        name: "3. 時間、約定與日常作息",
+        items: [
+          ["我快遲到了。", "I'm running late.", "running late 是「快遲到」最地道說法"],
+          ["我們改天再約吧。", "Let's take a rain check.", "take a rain check 意為「這次不行，改天再約」"],
+          ["你幾點下班？", "What time do you get off work?", "get off 連讀成 ge-doff"],
+          ["我大約十分鐘後到。", "I'll be there in about ten minutes.", "in about 連讀成 i-na-bout"],
+          ["你明天有空嗎？", "Are you free tomorrow?", "free 在此指「有空閒時間」"],
+          ["我們約幾點見面？", "What time should we meet up?", "meet up 連讀成 mee-dup"],
+          ["抱歉，我塞車塞在路上了。", "Sorry, I'm stuck in traffic.", "stuck in 連讀成 stuc-kin"],
+          ["你可以把時間往後延一點嗎？", "Could we push it back a little?", "push it back 指「把行程往後延」"],
+          ["我們必須提前出發。", "We need to leave ahead of time.", "ahead of time 意為「提前」"],
+          ["我每天早上七點起床。", "I wake up at seven every morning.", "wake up at 連讀成 wa-ku-pat"],
+          ["現在幾點了？", "What time is it right now?", "time is it 連讀成 ti-mi-zit"],
+          ["我時間很趕。", "I'm in a rush.", "in a rush 意為「趕時間」"],
+          ["慢慢來，不急。", "Take your time, no rush.", "Take your time 讓對方別著急"],
+          ["這會花多久時間？", "How long will it take?", "long will it 連讀"],
+          ["我通常週末會睡懶覺。", "I usually sleep in on weekends.", "sleep in 意為「睡懶覺、睡晚一點」"],
+          ["我們可以改約下週嗎？", "Can we reschedule for next week?", "reschedule 重音在第二音節 -sched-"],
+          ["我準時到了。", "I arrived right on time.", "on time 指「準時」，in time 指「及時」"],
+          ["我整個下午都沒空。", "I'm tied up all afternoon.", "tied up 形容「忙得不可開交」"],
+          ["時間過得真快！", "Time flies!", "感嘆時間過得飛快"],
+          ["我每天都要熬夜加班。", "I have to stay up late working every day.", "stay up late 意為「熬夜」"],
+          ["你什麼時候有空聊聊？", "When are you available to talk?", "available 重音在第二音節 -vail-"],
+          ["我等一下再找你。", "I'll catch up with you later.", "catch up with 連讀"],
+          ["已經半夜了，該睡了。", "It's midnight already, time for bed.", "midnight 中間的 d 不發音"],
+          ["我每隔一天去一次健身房。", "I go to the gym every other day.", "every other day 意為「每隔一天」"],
+          ["我們早點出發避開尖峰時段吧。", "Let's leave early to beat the rush hour.", "rush hour 指「上下班尖峰時段」"],
+          ["你週末有什麼打算？", "What are you up to this weekend?", "up to 在口語中問「在做什麼/有什麼計畫」"],
+          ["我剛到家。", "I just got home.", "got home 連讀，t 音輕化"],
+          ["我得走了，待會見。", "I've got to run, see you later.", "got to run 口語常唸成 gotta run"],
+          ["這件事已經拖很久了。", "This has been delayed for too long.", "delayed 尾音 ed 發 /d/"],
+          ["我們還有十五分鐘。", "We still have fifteen minutes left.", "fifteen 重音在後 -teen"],
+          ["抱歉，我忘記我們的約定了。", "Sorry, it totally slipped my mind.", "slip one's mind 意為「忘記、沒記住」"],
+          ["你每天通勤要花多久？", "How long is your daily commute?", "commute 重音在第二音節 -mute"],
+          ["我午休時間通常會小睡一下。", "I usually take a quick nap during lunch break.", "take a nap 意為「小睡片刻」"],
+          ["這個截止日期是什麼時候？", "When is the deadline for this?", "deadline 複合字，重音在 dead"],
+          ["我們準時開始吧。", "Let's get started right on schedule.", "on schedule 意為「按預定計畫/準時」"],
+          ["我最近忙翻了。", "I've been swamped lately.", "swamped 形容「工作/事情多到淹沒」"],
+          ["你明天早上方便嗎？", "Does tomorrow morning work for you?", "work for you 問「這時間對你方便嗎」"],
+          ["我需要一點時間喘口氣。", "I need a little time to catch my breath.", "catch my breath 意為「喘口氣、休息一下」"],
+          ["他總是習慣性遲到。", "He's always running behind schedule.", "behind schedule 意為「落後進度/遲到」"],
+          ["我們約在老地方見。", "Let's meet at the usual spot.", "usual spot 指「常去的老地方」"],
+          ["我打算這個週末好好放空。", "I plan to just chill this weekend.", "chill 在美式口語中指「放鬆、放空」"],
+          ["現在已經不早了。", "It's getting pretty late.", "getting pretty 連讀"],
+          ["這班火車幾點發車？", "What time does the train depart?", "depart 較正式，口語也可用 leave"],
+          ["我每天早上都會喝一杯咖啡提神。", "I grab a cup of coffee every morning to wake up.", "grab a cup of 連讀成 gra-ba cu-pa"],
+          ["你能提醒我一下嗎？", "Could you remind me about that?", "remind me 兩個 m 合併"],
+          ["這是一年一度的盛事。", "It's an annual event.", "annual event 連讀"],
+          ["我很快就回來。", "I'll be right back.", "聊天常用的 BRB 就是這句縮寫"],
+          ["我們還有一大段時間。", "We have plenty of time.", "plenty of 連讀成 plen-ty-ov"],
+          ["別浪費時間了。", "Don't waste your time.", "waste your 連讀"],
+          ["凡事都有第一次。", "There's a first time for everything.", "鼓勵別人嘗試新事物時使用"]
+        ]
+      },
+      {
+        id: "adv4",
+        name: "4. 餐廳點餐與咖啡廳",
+        items: [
+          ["我要一杯冰美式，不加糖。", "I'd like an iced Americano, no sugar.", "iced Americano 連讀成 ice-dA-mericano"],
+          ["可以分開結帳嗎？", "Can we split the bill?", "split the bill 是「分開付帳/AA制」"],
+          ["你們有什麼推薦的？", "What do you recommend?", "recommend 重音在最後 -mend"],
+          ["內用還是外帶？", "For here or to go?", "美式速食店與咖啡廳必問句"],
+          ["請給我菜單，謝謝。", "Could I have the menu, please?", "Could I 連讀成 Cou-dai"],
+          ["我對花生過敏。", "I'm allergic to peanuts.", "allergic 重音在第二音節 -ler-"],
+          ["這個餐有附飲料嗎？", "Does this come with a drink?", "come with a 連讀"],
+          ["我要一份中杯拿鐵，換燕麥奶。", "I'll have a medium latte with oat milk.", "oat milk 為「燕麥奶」"],
+          ["可以幫我加水嗎？", "Could I get some water, please?", "get some 連讀"],
+          ["我們有兩位，沒有訂位。", "A table for two, please. We don't have a reservation.", "reservation 重音在 -va-"],
+          ["這道菜會辣嗎？", "Is this dish spicy?", "spicy 形容「辣的」"],
+          ["請幫我做微糖少冰。", "Less ice and less sugar, please.", "台式手搖飲點餐最實用表達"],
+          ["我要點餐了。", "We're ready to order.", "ready to 連讀"],
+          ["這道牛排要幾分熟？", "How would you like your steak cooked?", "五分熟 medium，七分熟 medium-well"],
+          ["我要五分熟，謝謝。", "Medium, please.", "簡潔明瞭的點餐回答"],
+          ["可以幫我打包嗎？", "Could I get a to-go box for this?", "美式英語常用 to-go box 或 doggy bag"],
+          ["買單，謝謝。", "Check, please.", "美式餐廳結帳最標準說法"],
+          ["這道菜超好吃的！", "This dish is delicious!", "delicious 重音在第二音節 -li-"],
+          ["我吃素。", "I'm a vegetarian.", "全素則是 I'm vegan."],
+          ["可以多給我一些餐巾紙嗎？", "Could I have some extra napkins?", "napkins 指「餐巾紙」"],
+          ["這咖啡喝起來很順口。", "This coffee is really smooth.", "smooth 形容咖啡口感滑順不苦澀"],
+          ["抱歉，這不是我點的餐。", "Excuse me, this isn't what I ordered.", "禮貌向店員反應送錯餐"],
+          ["你們有提供免費 Wi-Fi 嗎？", "Do you have free Wi-Fi here?", "Wi-Fi 美式發音為 /ˈwaɪ faɪ/"],
+          ["這裡可以刷卡嗎？", "Do you take credit cards?", "take credit cards 意為「接受刷卡」"],
+          ["小費已經包含在裡面了嗎？", "Is the tip included?", "歐美餐廳結帳前常確認小費"],
+          ["我要再點一杯一樣的。", "I'll have another one of these.", "one of these 連讀成 wu-nov these"],
+          ["請不要加香菜。", "No cilantro, please.", "cilantro 為美式英語的「香菜」"],
+          ["今天有什麼每日特餐？", "What are today's specials?", "specials 指「今日特餐」"],
+          ["我還在看菜單，請等一下。", "I'm still looking at the menu, give me a minute.", "looking at 連讀"],
+          ["這份量比我想像中大很多。", "The portion is much bigger than I expected.", "portion 指「食物的份量」"],
+          ["我們可以坐靠窗的位置嗎？", "Could we sit by the window?", "by the window 意為「靠窗」"],
+          ["請幫我把醬汁分開放。", "Could I get the dressing on the side?", "on the side 指「醬料另外放」"],
+          ["你們幾點打烊？", "What time do you close?", "詢問店家打烊時間"],
+          ["我要一杯熱可可加鮮奶油。", "I'd like a hot chocolate with whipped cream.", "whipped cream 指「鮮奶油」"],
+          ["這裡需要排隊候位嗎？", "Is there a wait for a table?", "wait for a 連讀"],
+          ["這湯有點太鹹了。", "This soup is a bit too salty.", "a bit too 形容「稍微太⋯」"],
+          ["可以幫我加熱一下嗎？", "Could you warm this up for me?", "warm up 意為「加熱」"],
+          ["我想要點一份開胃菜。", "I'd like to start with an appetizer.", "appetizer 指「開胃菜」"],
+          ["你們有兒童座椅嗎？", "Do you have a high chair?", "high chair 指餐廳的「兒童高腳椅」"],
+          ["請給我吸管和湯匙。", "Could I get a straw and a spoon?", "straw 意為「吸管」"],
+          ["我要大杯冰紅茶。", "I'll take a large iced black tea.", "紅茶英文是 black tea 不是 red tea"],
+          ["這家餐廳生意超好。", "This restaurant is always packed.", "packed 形容「擠滿人的、客滿的」"],
+          ["我們先點飲料吧。", "Let's order drinks first.", "drinks first 連讀"],
+          ["我可以試喝看看嗎？", "Could I try a sample?", "試吃或試喝都用 sample"],
+          ["這蛋糕不會太甜，剛剛好。", "This cake isn't too sweet; it's just right.", "just right 意為「剛剛好」"],
+          ["請幫我把冰塊去掉。", "No ice, please.", "去冰最簡單的說法"],
+          ["你們有無咖啡因的咖啡嗎？", "Do you have decaf coffee?", "decaf 是 decaffeinated 的口語簡稱"],
+          ["祝用餐愉快！", "Enjoy your meal!", "服務生上菜時常說"],
+          ["謝謝款待，每一道都很好吃。", "Thank you, everything was wonderful.", "離店前對店員的禮貌肯定"],
+          ["我請客，收起你的錢包吧。", "It's on me, put your wallet away.", "It's on me 意為「這頓我請客」"]
+        ]
+      },
+      {
+        id: "adv5",
+        name: "5. 購物、殺價與退換貨",
+        items: [
+          ["我只是隨便看看，謝謝。", "I'm just browsing, thanks.", "店員過來招呼時的標準禮貌回應"],
+          ["這件有大一點的尺寸嗎？", "Do you have this in a larger size?", "in a larger size 連讀"],
+          ["請問試衣間在哪裡？", "Where are the fitting rooms?", "fitting room 或 dressing room 都可"],
+          ["我可以刷卡嗎？", "Can I pay by credit card?", "pay by card / pay in cash"],
+          ["這個有在打折嗎？", "Is this on sale?", "on sale 指「特價中」"],
+          ["這件穿起來很適合你。", "That looks really good on you.", "look good on someone 意為「穿在某人身上很好看」"],
+          ["我想要退貨。", "I'd like to return this item.", "return 意為「退貨」"],
+          ["我想換小一號的。", "I'd like to exchange this for a smaller size.", "exchange 意為「換貨」"],
+          ["你們的退貨規定是什麼？", "What's your return policy?", "return policy 意為「退換貨政策」"],
+          ["這多少錢？", "How much is this?", "最基礎實用的詢價句"],
+          ["這有點超出我的預算。", "That's a bit out of my budget.", "out of my budget 意為「超出預算」"],
+          ["你可以算我便宜一點嗎？", "Can you give me a better price?", "禮貌殺價的常用說法"],
+          ["如果我買兩個有折扣嗎？", "Do I get a discount if I buy two?", "get a discount 意為「打折」"],
+          ["有其他顏色可以選嗎？", "Does this come in other colors?", "come in + 顏色 表示「有某種顏色款式」"],
+          ["這件穿起來有點緊。", "This feels a little too tight.", "tight 指「緊的」，loose 指「鬆的」"],
+          ["這材質摸起來很舒服。", "This fabric feels really soft.", "fabric 指「布料、材質」"],
+          ["請問收據在這裡，我想辦理退款。", "Here's my receipt. I'd like a refund.", "receipt 的 p 不發音 /rɪˈsiːt/"],
+          ["這個有保固嗎？", "Does this come with a warranty?", "warranty 意為「保固」"],
+          ["這商品有瑕疵。", "This item is defective.", "defective 形容「有瑕疵的、故障的」"],
+          ["你們有賣這個的補充包嗎？", "Do you sell refills for this?", "refill 意為「補充包/續杯」"],
+          ["這個已經賣完了。", "This is sold out.", "sold out 意為「售罄」"],
+          ["你們什麼時候會補貨？", "When will you restock this?", "restock 意為「補貨」"],
+          ["可以幫我包裝成禮物嗎？", "Could you gift-wrap this for me?", "gift-wrap 意為「禮物包裝」"],
+          ["我需要一個購物袋。", "I need a shopping bag, please.", "shopping bag 購物袋"],
+          ["這價格已經含稅了嗎？", "Does this price include tax?", "美國標價通常不含稅，結帳才加"],
+          ["你們接受行動支付嗎？", "Do you accept mobile payments?", "如 Apple Pay / Google Pay"],
+          ["這雙鞋穿起來很合腳。", "These shoes fit me perfectly.", "fit perfectly 意為「非常合身/合腳」"],
+          ["我想找一件日常穿的外套。", "I'm looking for a casual jacket.", "casual 意為「休閒的」"],
+          ["這個可以機洗嗎？", "Is this machine washable?", "machine washable 意為「可機洗的」"],
+          ["這太貴了，我再考慮看看。", "That's too pricey, I'll think about it.", "pricey 是口語的「昂貴的」"],
+          ["你們有提供海外寄送嗎？", "Do you offer international shipping?", "international shipping 國際運送"],
+          ["這個買一送一嗎？", "Is this buy one, get one free?", "口語常簡稱 BOGO"],
+          ["我可以試戴這副太陽眼鏡嗎？", "Can I try on these sunglasses?", "try on 意為「試穿/試戴」"],
+          ["你們有會員集點卡嗎？", "Do you have a loyalty program?", "loyalty program 指「會員集點制度」"],
+          ["這個款式現在很流行。", "This style is really trendy right now.", "trendy 意為「時髦的、流行的」"],
+          ["我只帶了現金。", "I only have cash on me.", "have cash on me 意為「身上帶現金」"],
+          ["你可以幫我找零嗎？", "Could you break a hundred-dollar bill?", "break a bill 意為「把大鈔找開」"],
+          ["這件衣服縮水了。", "This shirt shrank in the wash.", "shrink 的過去式是 shrank"],
+          ["我在找送給朋友的生日禮物。", "I'm looking for a birthday gift for my friend.", "looking for 尋找"],
+          ["這性價比很高，很划算。", "That's a great bargain.", "bargain 意為「划算的便宜貨」"],
+          ["請問結帳櫃檯在哪邊？", "Where is the checkout counter?", "checkout counter 結帳櫃檯"],
+          ["這標籤上的價格對嗎？", "Is the price on this tag correct?", "price tag 價格標籤"],
+          ["我決定買這件了。", "I'll take this one.", "決定購買時的標準用語"],
+          ["你們有提供免費修改褲長嗎？", "Do you offer free alterations?", "alterations 指「衣服修改」"],
+          ["這個容易起毛球嗎？", "Does this fabric pill easily?", "pill 當動詞指衣物「起毛球」"],
+          ["我在網路上看到這件商品。", "I saw this item online.", "online 副詞，前面不加 on"],
+          ["店裡有現貨嗎？", "Do you have this in stock?", "in stock 有現貨，out of stock 缺貨"],
+          ["我可以拿張你們的名片嗎？", "Could I grab one of your business cards?", "business card 名片"],
+          ["這顏色跟我的膚色很搭。", "This color matches my skin tone well.", "match 意為「相配」"],
+          ["謝謝你的幫忙，我自己逛逛就好。", "Thanks for your help, I'm good for now.", "I'm good for now 委婉表示暫時不需要服務"]
+        ]
+      },
+      {
+        id: "adv6",
+        name: "6. 交通、問路與飯店住宿",
+        items: [
+          ["請問捷運站怎麼走？", "Excuse me, how do I get to the subway station?", "台灣可用 MRT station，美式通用 subway"],
+          ["我想辦理入住手續。", "I'd like to check in, please.", "check in 辦理入住"],
+          ["房間的 Wi-Fi 連不上。", "The Wi-Fi in my room isn't working.", "isn't working 意為「故障/無法運作」"],
+          ["請問幾點退房？", "What time is check-out?", "check-out 退房"],
+          ["退房後我可以寄放行李嗎？", "Can I leave my luggage here after check-out?", "luggage 為不可數名詞，不加 s"],
+          ["一直直走，然後在紅綠燈左轉。", "Go straight ahead and turn left at the traffic light.", "straight ahead 一直往前"],
+          ["從這裡走到那裡大概要多久？", "How long does it take to walk there from here?", "walk there 走路過去"],
+          ["請問這班公車有到機場嗎？", "Does this bus go to the airport?", "go to the airport 去機場"],
+          ["我在下一站下車。", "I'm getting off at the next stop.", "get off 下車，get on 上車"],
+          ["請問附近有便利商店嗎？", "Is there a convenience store nearby?", "convenience store 便利商店"],
+          ["我迷路了，你可以幫我指路嗎？", "I'm lost. Could you point me in the right direction?", "point me in the right direction 指引正確方向"],
+          ["我們訂了一間雙人房，姓陳。", "We booked a double room under the name Chen.", "under the name + 姓氏 表示「用某人的名字預訂」"],
+          ["住宿有附早餐嗎？", "Is breakfast included with the stay?", "breakfast included 含早餐"],
+          ["房間的冷氣好像壞了。", "The air conditioning in my room seems broken.", "air conditioning 口語常簡稱 AC"],
+          ["可以多給我兩條毛巾嗎？", "Could I get two extra towels, please?", "towels 毛巾"],
+          ["我把房卡鎖在房間裡面了。", "I locked my key card inside my room.", "key card 房卡"],
+          ["請問可以幫我叫一輛計程車嗎？", "Could you call a cab for me?", "美式口語常稱計程車為 cab 或 taxi"],
+          ["請在前面那個路口放我下車。", "You can drop me off at the next corner.", "drop someone off 讓某人下車"],
+          ["請照跳錶收費，謝謝。", "Please use the meter, thank you.", "meter 指計程車「跳錶器」"],
+          ["我要買一張去市中心的單程票。", "I'd like a one-way ticket to downtown.", "one-way 單程，round-trip 來回"],
+          ["請問我要在哪一站轉車？", "Which station do I need to transfer at?", "transfer 意為「轉乘」"],
+          ["這班火車誤點了二十分鐘。", "The train is delayed by twenty minutes.", "delayed by + 時間 表示「延誤了多久」"],
+          ["請問登機門在哪裡？", "Where is the boarding gate?", "boarding gate 登機門"],
+          ["我要靠走道的座位。", "I'd like an aisle seat, please.", "aisle 的 s 不發音 /aɪl/，靠窗是 window seat"],
+          ["我的行李在轉盤上沒看到。", "My luggage didn't show up on the baggage carousel.", "baggage carousel 行李轉盤"],
+          ["請問哪裡可以租車？", "Where can I rent a car?", "rent a car 租車"],
+          ["這裡可以停車嗎？", "Am I allowed to park here?", "allowed to 允許做某事"],
+          ["加滿，謝謝。", "Fill it up, please.", "加油站請店員加滿油的標準用語"],
+          ["我需要一張市區地圖。", "Could I have a map of the city?", "map of the city 城市地圖"],
+          ["這附近有地鐵站嗎？", "Is there a metro station around here?", "around here 意為「這附近」"],
+          ["過馬路就在你的右手邊。", "Cross the street and it's on your right.", "on your right 在你右手邊"],
+          ["這個街區很安全，晚上散步沒問題。", "This neighborhood is safe to walk around at night.", "neighborhood 指「街區、社區」"],
+          ["可以幫我安排明早七點的叫醒服務嗎？", "Could I get a wake-up call at 7 AM tomorrow?", "wake-up call 飯店叫醒服務"],
+          ["房間熱水出不來。", "There's no hot water in the shower.", "shower 淋浴間"],
+          ["我可以延遲退房到下午兩點嗎？", "Is it possible to get a late check-out until 2 PM?", "late check-out 延遲退房"],
+          ["請問健身房在幾樓？", "Which floor is the gym on?", "詢問樓層"],
+          ["飯店有提供機場接駁車嗎？", "Does the hotel offer an airport shuttle?", "airport shuttle 機場接駁車"],
+          ["請把行李送到我的房間。", "Could you have my luggage sent up to my room?", "have something done 請人做某事"],
+          ["這班公車多久一班？", "How often does this bus come?", "How often 問「頻率多久一次」"],
+          ["我坐過站了。", "I missed my stop.", "miss one's stop 意為「坐過站」"],
+          ["請在這裡靠邊停。", "Pull over right here, please.", "pull over 意為「靠邊停車」"],
+          ["前方道路施工，我們得繞路。", "There's roadwork ahead; we have to take a detour.", "detour 意為「繞道」"],
+          ["走路過去大概要十分鐘。", "It's about a ten-minute walk.", "ten-minute 作形容詞時 minute 不加 s"],
+          ["就在銀行對面。", "It's right across from the bank.", "across from 意為「在⋯對面」"],
+          ["我在海關那邊排隊排了很久。", "I waited in a long line at customs.", "customs 指「海關」"],
+          ["這是我的護照和登機證。", "Here is my passport and boarding pass.", "boarding pass 登機證"],
+          ["我要申報這些物品。", "I have some items to declare.", "declare 意為「申報」"],
+          ["我可以升級到海景房嗎？", "Could I upgrade to an ocean-view room?", "ocean-view room 海景房"],
+          ["隔壁房間太吵了。", "The room next door is too noisy.", "next door 意為「隔壁」"],
+          ["謝謝你們這幾天的照顧，住得很開心。", "Thank you for everything, I had a great stay.", "退房時對飯店櫃檯的禮貌道謝"]
+        ]
+      },
+      {
+        id: "adv7",
+        name: "7. 緊急狀況與就醫求助",
+        items: [
+          ["我的錢包不見了！", "I lost my wallet!", "緊急狀況第一時間表達"],
+          ["我有點發燒和喉嚨痛。", "I have a slight fever and a sore throat.", "sore throat 喉嚨痛"],
+          ["請問最近的藥局在哪裡？", "Where is the nearest pharmacy?", "美式常用 pharmacy 或 drugstore"],
+          ["救命！請幫幫我！", "Help! Somebody please help me!", "大聲呼救"],
+          ["請幫我叫救護車！", "Please call an ambulance!", "ambulance 重音在第一音節 am-"],
+          ["我需要看醫生。", "I need to see a doctor.", "see a doctor 看醫生"],
+          ["我的護照被偷了。", "My passport was stolen.", "be stolen 被偷走"],
+          ["我想報警。", "I'd like to report a theft.", "report a theft 報案失竊"],
+          ["我肚子痛得很厲害。", "I have a terrible stomachache.", "stomachache 胃痛/肚子痛"],
+          ["我對盤尼西林過敏。", "I'm allergic to penicillin.", "就醫必備過敏史表達"],
+          ["這個藥一天要吃幾次？", "How many times a day should I take this medicine?", "take medicine 吃藥（不用 eat）"],
+          ["飯前吃還是飯後吃？", "Should I take it before or after meals?", "before or after meals 飯前或飯後"],
+          ["這個藥會讓人想睡覺嗎？", "Does this medicine cause drowsiness?", "drowsiness 意為「嗜睡」"],
+          ["我扭傷腳踝了。", "I sprained my ankle.", "sprain 意為「扭傷」"],
+          ["我被燙傷了，需要冰敷。", "I burned myself and need some ice.", "burn oneself 燙傷自己"],
+          ["我的手機沒電了，可以借我打通電話嗎？", "My phone is dead. Could I borrow yours to make a call?", "phone is dead 形容手機沒電"],
+          ["我跟我的朋友走散了。", "I got separated from my friends.", "get separated from 與⋯走散"],
+          ["我的信用卡被盜刷了。", "There are unauthorized charges on my credit card.", "unauthorized charges 未經授權的扣款"],
+          ["我需要掛失我的信用卡。", "I need to cancel my credit card immediately.", "cancel a card 掛失停卡"],
+          ["請幫我聯絡台灣駐外辦事處。", "Please help me contact the Taiwan representative office.", "海外遺失護照求助"],
+          ["我流鼻水而且一直打噴嚏。", "I have a runny nose and I keep sneezing.", "runny nose 流鼻水"],
+          ["我拉肚子拉了一整天。", "I've had diarrhea all day.", "diarrhea 腹瀉、拉肚子"],
+          ["我覺得噁心想吐。", "I feel nauseous.", "nauseous 形容「噁心想吐的」"],
+          ["我有旅遊平安險。", "I have travel insurance.", "travel insurance 旅遊保險"],
+          ["可以幫我開一張診斷證明嗎？", "Could you give me a medical certificate?", "申請保險理賠用"],
+          ["這裡有人昏倒了！", "Someone fainted over here!", "faint 意為「昏倒」"],
+          ["我被蜜蜂叮到了。", "I got stung by a bee.", "sting 的過去分詞是 stung"],
+          ["我的牙齒痛得受不了。", "I have an unbearable toothache.", "toothache 牙痛"],
+          ["我需要買一些止痛藥。", "I need to buy some painkillers.", "painkillers 止痛藥"],
+          ["請問有 OK 繃和消毒水嗎？", "Do you have any Band-Aids and antiseptic?", "Band-Aid 創可貼/OK繃"],
+          ["我的隱形眼鏡掉了。", "One of my contact lenses fell out.", "contact lenses 隱形眼鏡"],
+          ["車子在半路拋錨了。", "Our car broke down on the highway.", "break down 機器/車輛拋錨"],
+          ["我的輪胎爆胎了。", "I have a flat tire.", "flat tire 爆胎"],
+          ["我被鎖在車門外面了。", "I locked myself out of my car.", "lock oneself out 把自己鎖在外面"],
+          ["這裡發生車禍了，沒人受傷。", "There was a car accident here, nobody is hurt.", "car accident 車禍"],
+          ["你可以幫我拍幾張現場照片作證嗎？", "Could you take some photos of the scene as evidence?", "evidence 證據"],
+          ["我需要翻譯人員的協助。", "I need an interpreter.", "interpreter 口譯員"],
+          ["別慌張，深呼吸。", "Don't panic, take a deep breath.", "take a deep breath 深呼吸"],
+          ["我把背包忘在計程車上了。", "I left my backpack in the taxi.", "leave something in... 把東西忘在某處"],
+          ["失物招領處在哪裡？", "Where is the lost and found?", "lost and found 失物招領處"],
+          ["我偏頭痛又發作了。", "I'm having a migraine.", "migraine 偏頭痛"],
+          ["我的眼睛紅紅癢癢的。", "My eyes are red and itchy.", "itchy 形容「發癢的」"],
+          ["我需要量一下體溫。", "I need to take my temperature.", "take one's temperature 量體溫"],
+          ["這傷口需要縫針嗎？", "Does this cut need stitches?", "stitches 縫針"],
+          ["我最近失眠睡不好。", "I've been having trouble sleeping lately.", "have trouble doing something 做某事有困難"],
+          ["請盡快派人過來。", "Please send someone over right away.", "right away 立刻、馬上"],
+          ["我不知道我現在確切的位置。", "I don't know my exact location.", "exact location 確切位置"],
+          ["幸好只是虛驚一場。", "Thank goodness it was just a false alarm.", "false alarm 虛驚一場"],
+          ["謝謝你的及時幫忙。", "Thank you so much for your timely help.", "timely help 及時的幫助"],
+          ["現在感覺好多了，謝謝醫生。", "I feel much better now, thank you, Doctor.", "好轉時的禮貌表達"]
+        ]
+      },
+      {
+        id: "adv8",
+        name: "8. 社交聊天與興趣嗜好",
+        items: [
+          ["你週末有什麼計畫？", "Do you have any plans for the weekend?", "週四週五最常聊的破冰話題"],
+          ["我最近在練習跑步。", "I've been practicing running lately.", "現在完成進行式表達近期習慣"],
+          ["聽起來超好玩的！", "That sounds like a lot of fun!", "對別人的計畫給予正面熱情回應"],
+          ["你平常休閒時間都喜歡做什麼？", "What do you like to do in your free time?", "詢問興趣嗜好經典句"],
+          ["我超愛追劇的。", "I love binge-watching TV shows.", "binge-watch 指「一口氣連續追劇」"],
+          ["你最近有看什麼好看的電影嗎？", "Have you seen any good movies lately?", "開啟電影話題"],
+          ["我對攝影很感興趣。", "I'm really into photography.", "photography 重音在第二音節 -tog-"],
+          ["你喜歡旅行嗎？最想去哪裡？", "Do you enjoy traveling? Where would you love to go?", "旅行話題萬用問句"],
+          ["我去年去了日本自由行。", "I took a solo trip to Japan last year.", "solo trip 獨旅/自由行"],
+          ["你是哪裡人？", "Where are you from originally?", "originally 問「原本來自哪裡」更禮貌自然"],
+          ["你在這裡住多久了？", "How long have you been living here?", "問居住時間"],
+          ["我超喜歡吃美食，我是個吃貨。", "I'm a huge foodie.", "foodie 意為「愛吃美食的人、吃貨」"],
+          ["你平常有在運動嗎？", "Do you work out regularly?", "work out 意為「健身、運動」"],
+          ["我每週都會去爬山。", "I go hiking every weekend.", "go hiking 去健行/爬山"],
+          ["你喜歡聽哪種類型的音樂？", "What kind of music are you into?", "What kind of... 問「哪一種類型」"],
+          ["我們有好多共同點喔！", "We have so much in common!", "have... in common 有共同點"],
+          ["你養寵物嗎？我是狗派。", "Do you have any pets? I'm a dog person.", "dog person 狗派，cat person 貓派"],
+          ["這張照片拍得真好！", "This is such a great shot!", "shot 在攝影中指「照片、鏡頭」"],
+          ["你有在用 Instagram 嗎？", "Are you on Instagram?", "詢問社群帳號的自然說法"],
+          ["我們來加個好友吧！", "Let's connect on social media!", "connect 意為「加好友/建立聯繫」"],
+          ["你週末過得怎麼樣？", "How was your weekend?", "週一早上最常見的寒暄"],
+          ["我週末都在家當沙發馬鈴薯。", "I was a total couch potato all weekend.", "couch potato 形容「整天窩在沙發看電視滑手機的人」"],
+          ["你會煮飯嗎？你的拿手菜是什麼？", "Do you cook? What's your signature dish?", "signature dish 意為「拿手菜/招牌菜」"],
+          ["我喜歡在咖啡廳看書度過下午。", "I love spending the afternoon reading at a cafe.", "spend time doing something 花時間做某事"],
+          ["你最近在忙什麼新專案嗎？", "Are you working on any exciting projects lately?", "適合與創作者或上班族聊天"],
+          ["這家店的氣氛超棒的。", "The vibe here is amazing.", "vibe 指「氛圍、感覺」"],
+          ["你喜歡露營嗎？", "Are you a fan of camping?", "be a fan of 意為「喜歡⋯」"],
+          ["我打算下個月去學潛水。", "I'm planning to take diving lessons next month.", "take lessons 上課程"],
+          ["你酒量好嗎？我們去喝一杯吧。", "Can you hold your liquor? Let's grab a drink.", "grab a drink 去喝一杯"],
+          ["我不喝酒，我點無酒精飲料就好。", "I don't drink; I'll just get a mocktail.", "mocktail 指「無酒精調酒」"],
+          ["你的英文說得真流利！", "You speak English so fluently!", "fluently 副詞修飾動詞 speak"],
+          ["謝謝誇獎，我還在努力學習中。", "Thanks! I'm still working on it.", "謙虛又自信的回應"],
+          ["你喜歡早起還是當夜貓子？", "Are you an early bird or a night owl?", "early bird 早起鳥，night owl 夜貓子"],
+          ["我對料理烘焙很有興趣。", "I enjoy baking in my spare time.", "spare time 業餘空閒時間"],
+          ["這首歌超級洗腦的。", "This song is so catchy.", "catchy 形容歌曲「朗朗上口、洗腦的」"],
+          ["你有推薦的 Podcast 嗎？", "Do you have any good podcast recommendations?", "recommendations 推薦名單"],
+          ["我們好久沒聚一聚了。", "It's been ages since we hung out.", "ages 誇飾「好長一段時間」"],
+          ["你今天穿搭好好看！", "I love your outfit today!", "outfit 指「整套穿搭」"],
+          ["這副眼鏡很適合你的臉型。", "Those glasses really suit you.", "suit 意為「適合（風格/氣質）」"],
+          ["你平時怎麼舒壓？", "How do you usually unwind after a long day?", "unwind 意為「放鬆、卸下壓力」"],
+          ["我喜歡去逛夜市吃小吃。", "I love strolling through night markets for street food.", "street food 街頭小吃"],
+          ["你去過幾個國家了？", "How many countries have you visited?", "用現在完成式問人生經驗"],
+          ["我很享受一個人的獨處時光。", "I really enjoy having some me-time.", "me-time 指「屬於自己的獨處時間」"],
+          ["你喜歡看現場演唱會嗎？", "Do you enjoy going to live concerts?", "live concert 現場演唱會"],
+          ["這部劇的結局太出乎意料了！", "The ending of that show was such a plot twist!", "plot twist 劇情反轉"],
+          ["我們下次一起去打羽球吧！", "Let's play badminton together next time!", "badminton 羽毛球"],
+          ["你對桌遊有興趣嗎？", "Are you into board games?", "board games 桌上遊戲"],
+          ["跟你聊天真的很開心。", "It's been really great talking to you.", "結束愉快對話的溫暖結語"],
+          ["有機會一定要來台灣玩！", "You definitely have to visit Taiwan sometime!", "熱情邀請外國朋友"],
+          ["保持聯繫，下次見！", "Stay in touch, see you around!", "see you around 意為「有緣再見/下次見」"]
+        ]
+      },
+      {
+        id: "adv9",
+        name: "9. 職場溝通與日常協作",
+        items: [
+          ["讓我確認一下目前的進度。", "Let me double-check the current progress.", "double-check 意為「再次確認」"],
+          ["不好意思打擾一下。", "Sorry to bother you.", "打斷同事工作前必備的禮貌開場"],
+          ["這個問題我來處理。", "I'll take care of this issue.", "take care of 意為「負責處理」"],
+          ["你現在方便討論一下嗎？", "Do you have a quick minute to chat?", "a quick minute 表示「只要占用你一兩分鐘」"],
+          ["我已經把檔案寄到你的信箱了。", "I've sent the file over to your inbox.", "inbox 收件匣"],
+          ["請查收附件中的報告。", "Please find the report attached.", "商業書信與口頭確認常用"],
+          ["我們需要把這件事列為優先事項。", "We need to prioritize this task.", "prioritize 意為「優先處理」"],
+          ["這個專案的進度目前很順利。", "The project is right on track.", "on track 意為「按計畫順利進行中」"],
+          ["我們遇到了一點技術上的瓶頸。", "We ran into a slight technical bottleneck.", "run into 遇到困難"],
+          ["我會盡快回覆你。", "I'll get back to you as soon as possible.", "get back to someone 回覆某人，口語常縮寫 ASAP"],
+          ["感謝你的辛勤付出！", "Thank you for all your hard work!", "鼓勵團隊或同事的溫暖肯定"],
+          ["我們來腦力激盪一下吧。", "Let's brainstorm some ideas together.", "brainstorm 腦力激盪"],
+          ["你對這個提案有什麼看法？", "What are your thoughts on this proposal?", "proposal 提案"],
+          ["我完全支持這個方向。", "I'm completely on board with this direction.", "on board 意為「贊同、加入團隊方向」"],
+          ["我們今天先開會討論到這裡。", "Let's wrap up the meeting for today.", "wrap up 意為「總結、結束」"],
+          ["我可以請你幫個忙嗎？", "Could you do me a favor?", "do someone a favor 幫某人一個忙"],
+          ["不好意思，我今天要請病假。", "Sorry, I need to take a sick day today.", "sick day 病假"],
+          ["我下週五會休假一天。", "I'll be taking next Friday off.", "take + 時間 + off 意為「請假」"],
+          ["請把這份資料同步給所有團隊成員。", "Please keep everyone in the loop.", "keep someone in the loop 讓某人隨時掌握最新消息"],
+          ["這個功能已經上線了。", "This feature has already gone live.", "go live 在科技業指「正式上線」"],
+          ["我們需要多一點時間測試。", "We need a little more time for testing.", "testing 測試"],
+          ["這部分由我來負責跟進。", "I'll follow up on this.", "follow up 意為「後續追蹤」"],
+          ["你的簡報做得非常專業！", "Your presentation was super professional!", "presentation 簡報"],
+          ["我們可以稍微調整一下時程嗎？", "Can we adjust the timeline slightly?", "timeline 時程表"],
+          ["我同意，這樣做效率會高很多。", "I agree, that would be much more efficient.", "efficient 有效率的"],
+          ["不好意思，我漏看這封信了。", "Sorry, I missed this email.", "missed 漏掉、錯過"],
+          ["這只是初步的草稿。", "This is just a rough draft.", "rough draft 粗略草稿"],
+          ["我們必須在今天下班前完成。", "We have to get this done by the end of the day.", "by EOD (end of day) 今日下班前"],
+          ["你那邊還有任何問題嗎？", "Do you have any questions on your end?", "on your end 指「你那邊的情況」"],
+          ["謝謝你這麼快就處理好了。", "Thanks for turning this around so quickly.", "turn something around 在職場指「快速完成交付」"],
+          ["我今天會在遠端在家工作。", "I'll be working remotely from home today.", "work remotely / WFH 遠端工作"],
+          ["我們來排個時間對齊一下需求。", "Let's schedule a quick sync to align on the requirements.", "sync 在職場常指「簡短的同步會議」"],
+          ["這個方案在預算內嗎？", "Is this solution within our budget?", "within budget 在預算內"],
+          ["我需要主管批准這筆費用。", "I need my manager's approval for this expense.", "approval 批准"],
+          ["辛苦了，早點下班休息吧。", "Good job today, call it a day and get some rest.", "call it a day 意為「今天工作到此為止、收工」"],
+          ["我還在等客戶的回覆。", "I'm still waiting to hear back from the client.", "hear back from 收到⋯的回覆"],
+          ["這個細節非常重要，不能出錯。", "This detail is critical; we can't afford any mistakes.", "critical 極為關鍵的"],
+          ["我們可以分工合作來完成。", "We can divide and conquer on this.", "divide and conquer 分工合作各個擊破"],
+          ["請提醒我明天早上要交報告。", "Please remind me to submit the report tomorrow morning.", "submit 提交"],
+          ["這個想法很有創意，但執行起來有難度。", "That's a creative idea, though it might be tricky to execute.", "tricky 棘手的、有難度的"],
+          ["我剛把最新數據更新到試算表了。", "I just updated the latest numbers in the spreadsheet.", "spreadsheet 試算表"],
+          ["如果遇到任何阻礙，隨時告訴我。", "Let me know if you hit any roadblocks.", "roadblock 障礙、阻礙"],
+          ["我們來確認一下會議紀錄。", "Let's review the meeting minutes.", "meeting minutes 會議紀錄（minutes 必加 s）"],
+          ["這不在我原本的工作範圍內。", "This is outside my current scope of work.", "scope of work 工作範疇"],
+          ["感謝你的回饋，這非常有幫助。", "Thank you for your feedback, it's really helpful.", "feedback 不可數名詞，不加 s"],
+          ["我會準時參加明天的線上會議。", "I'll join the online meeting on time tomorrow.", "join the meeting 加入會議"],
+          ["我們需要一個備案計畫。", "We need a backup plan just in case.", "just in case 以防萬一"],
+          ["這件事情已經圓滿解決了。", "This matter has been resolved.", "resolve 解決（問題/爭端）"],
+          ["歡迎加入我們的團隊！", "Welcome aboard!", "對新同事說「歡迎加入」最地道的一句話"],
+          ["祝大家週末愉快，週一見！", "Have a great weekend everyone, see you Monday!", "週五下班前對同事道別"]
+        ]
+      },
+      {
+        id: "adv10",
+        name: "10. 電話溝通與線上聯絡",
+        items: [
+          ["抱歉，這邊訊號不太好。", "Sorry, I have a bad connection here.", "通話斷斷續續時最常用"],
+          ["你聽得到我說話嗎？", "Can you hear me okay?", "視訊或電話開頭確認聲音"],
+          ["我等一下再回撥給你。", "I'll call you back in a bit.", "in a bit 意為「過一會兒」"],
+          ["你的聲音斷斷續續的。", "You're breaking up.", "電話/視訊聲音斷斷續續的標準說法"],
+          ["抱歉，你剛剛畫面定格了。", "Sorry, your screen just froze.", "視訊會議畫面卡住 freeze 的過去式 froze"],
+          ["請稍等一下，我幫你轉接。", "Hold on a second, let me transfer you.", "hold on 請稍等"],
+          ["請問您是哪位？", "May I ask who's calling?", "電話中禮貌詢問對方身分"],
+          ["他現在不在位子上，需要幫您留言嗎？", "He's away from his desk. Would you like to leave a message?", "leave a message 留言"],
+          ["我打錯電話了，真不好意思。", "I'm sorry, I think I have the wrong number.", "wrong number 打錯電話"],
+          ["你的麥克風好像靜音了。", "I think you're on mute.", "線上會議最常出現的一句話！"],
+          ["你可以分享你的螢幕畫面嗎？", "Could you share your screen?", "share screen 分享螢幕"],
+          ["我看得到你的畫面了。", "I can see your screen now.", "確認畫面分享成功"],
+          ["抱歉，我剛剛不小心斷線了。", "Sorry, I got disconnected.", "get disconnected 斷線"],
+          ["我們改用視訊通話好嗎？", "Shall we switch to a video call?", "video call 視訊通話"],
+          ["我晚點傳訊息給你。", "I'll text you later.", "text 當動詞意為「傳簡訊/傳訊息」"],
+          ["請收到訊息後回我一下。", "Please text me back when you get this.", "text back 回傳訊息"],
+          ["抱歉這麼晚才回你訊息。", "Sorry for the late reply.", "遲回訊息的萬用道歉"],
+          ["我剛剛在忙，沒看到你的未接來電。", "I was busy earlier and missed your call.", "missed call 未接來電"],
+          ["請幫我記下這個電話號碼。", "Please jot down this phone number.", "jot down 意為「快速記下」"],
+          ["可以請你拼一下你的名字嗎？", "Could you spell your name for me, please?", "電話中確認拼字"],
+          ["你講慢一點好嗎？我沒聽清楚。", "Could you speak a little slower? I didn't catch that.", "didn't catch that 意為「沒聽清楚」"],
+          ["我現在在外面，不方便講電話。", "I'm outside right now and can't really talk.", "不方便通話時的委婉說明"],
+          ["你現在方便講電話嗎？", "Is now a good time to talk?", "打電話給別人時先禮貌確認"],
+          ["我把會議連結貼在聊天室裡了。", "I just dropped the meeting link in the chat.", "in the chat 在聊天視窗中"],
+          ["這邊背景音有點吵，我先靜音。", "It's a bit noisy on my end, I'll mute myself.", "on my end 我這邊"],
+          ["我們好像有回音。", "There seems to be an echo.", "echo 回音"],
+          ["請在嗶聲後留言。", "Please leave a message after the beep.", "語音信箱標準提示語"],
+          ["這支號碼目前無人接聽。", "There's no answer at this number.", "無人接聽"],
+          ["我已經把地址用 LINE 傳給你了。", "I just sent the address to you via message.", "外國朋友常用 WhatsApp / iMessage"],
+          ["這通電話先這樣，有事再聯絡。", "Let's wrap up this call; reach out anytime if you need anything.", "reach out 意為「主動聯繫」"],
+          ["我可以語音輸入回覆你嗎？", "Mind if I send you a voice message?", "voice message 語音訊息"],
+          ["網路延遲有點嚴重。", "The lag is pretty bad right now.", "lag 指網路延遲卡頓"],
+          ["我用手機熱點連網路。", "I'm using my phone's hotspot.", "hotspot 手機熱點"],
+          ["我的電池快沒電了，只剩百分之五。", "My battery is at five percent; my phone is about to die.", "about to die 快沒電關機了"],
+          ["你可以把那個檔案再傳一次嗎？連結過期了。", "Could you resend that file? The link expired.", "expired 過期失效"],
+          ["收到，沒問題！", "Got it, sounds good!", "訊息回覆最簡潔自然的確認"],
+          ["我已讀了但忘記回覆，真抱歉！", "I saw your message and forgot to reply, my bad!", "my bad 口語的「我的錯/不好意思」"],
+          ["我們約在 Zoom 上見面。", "Let's hop on a Zoom call.", "hop on a call 加入通話"],
+          ["請確認一下你的網路連線。", "Please check your internet connection.", "internet connection 網路連線"],
+          ["這通電話是免費客服專線嗎？", "Is this a toll-free number?", "toll-free number 免付費電話"],
+          ["我想預約下週二的服務。", "I'm calling to make an appointment for next Tuesday.", "make an appointment 預約"],
+          ["我打電話來是想確認我的訂單狀態。", "I'm calling to check on the status of my order.", "check on the status 確認狀態"],
+          ["您可以幫我轉接客服人員嗎？", "Could you connect me to a customer service representative?", "語音客服轉接真人"],
+          ["我已經在線上等了十分鐘了。", "I've been on hold for ten minutes.", "on hold 在電話線上等待"],
+          ["可以請他回電給我嗎？", "Could you ask him to give me a call back?", "give someone a call back 回電給某人"],
+          ["我的分機號碼是 123。", "My extension number is 123.", "extension 分機"],
+          ["我剛剛傳了一張截圖給你。", "I just sent you a screenshot.", "screenshot 螢幕截圖"],
+          ["保持通話，我馬上回來。", "Stay on the line, I'll be right back.", "stay on the line 繼續保持通話別掛斷"],
+          ["很高興在線上與你見面。", "Great e-meeting you!", "線上初次見面的流行招呼語"],
+          ["那就這樣說定了，待會通話！", "Sounds like a plan, talk to you soon!", "talk to you soon 待會聊"]
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * 扁平化建立完整 1,000 句索引清單（初級 500 + 進階 500）
+     * ============================================================================
+     */
+    const ALL_PHRASES = [];
+
+    BEGINNER_CATEGORIES.forEach((cat) => {
+      cat.items.forEach((pair, idx) => {
+        ALL_PHRASES.push({
+          id: `${cat.id}_${idx + 1}`,
+          level: "beginner",
+          levelLabel: "初級入門",
+          catId: cat.id,
+          catName: cat.name,
+          zh: pair[0],
+          en: pair[1],
+          tip: pair[2] || ""
+        });
+      });
+    });
+
+    ADVANCED_CATEGORIES.forEach((cat) => {
+      cat.items.forEach((pair, idx) => {
+        ALL_PHRASES.push({
+          id: `${cat.id}_${idx + 1}`,
+          level: "advanced",
+          levelLabel: "進階實用",
+          catId: cat.id,
+          catName: cat.name,
+          zh: pair[0],
+          en: pair[1],
+          tip: pair[2] || ""
+        });
+      });
+    });
+
+    /**
+     * ============================================================================
+     * 應用程式狀態與 LocalStorage 管理
+     * ============================================================================
+     */
+    const STORAGE_KEY = "speechling_1000_state_v2";
+
+    const state = {
+      mode: "speaking",          // 'speaking' | 'listening' | 'shadowing'
+      levelFilter: "beginner",   // 'beginner' | 'advanced' | 'bookmarked'
+      categoryFilter: "all",     // 'all' | 'beg1'..'beg10' | 'adv1'..'adv10'
+      onlyUnmastered: false,
+      voiceLang: "en-US",
+      voiceRate: 1.0,
+      noRecordMode: false,
+      isShuffled: false,
+      shadowLoop: false,
+      currentIndex: 0,
+      deck: [],
+      answerRevealed: false,
+      isRecording: false,
+      userAudioUrl: null,
+      stats: {
+        seenCount: 0,
+        recordedCount: 0,
+        masteredIds: [],
+        bookmarkedIds: [],
+        seenIds: []
+      }
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("speechling_500_state_v1");
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.mode) state.mode = parsed.mode;
+          if (parsed.levelFilter) state.levelFilter = parsed.levelFilter;
+          if (parsed.categoryFilter) state.categoryFilter = parsed.categoryFilter;
+          if (typeof parsed.onlyUnmastered === "boolean") state.onlyUnmastered = parsed.onlyUnmastered;
+          if (parsed.voiceLang) state.voiceLang = parsed.voiceLang;
+          if (parsed.voiceRate) state.voiceRate = parsed.voiceRate;
+          if (typeof parsed.noRecordMode === "boolean") state.noRecordMode = parsed.noRecordMode;
+          if (parsed.stats) {
+            state.stats = {
+              seenCount: parsed.stats.seenCount || 0,
+              recordedCount: parsed.stats.recordedCount || 0,
+              masteredIds: Array.isArray(parsed.stats.masteredIds) ? parsed.stats.masteredIds : [],
+              bookmarkedIds: Array.isArray(parsed.stats.bookmarkedIds) ? parsed.stats.bookmarkedIds : [],
+              seenIds: Array.isArray(parsed.stats.seenIds) ? parsed.stats.seenIds : []
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("讀取本地儲存失敗:", e);
+      }
+    }
+
+    function saveState() {
+      try {
+        const toSave = {
+          mode: state.mode,
+          levelFilter: state.levelFilter,
+          categoryFilter: state.categoryFilter,
+          onlyUnmastered: state.onlyUnmastered,
+          voiceLang: state.voiceLang,
+          voiceRate: state.voiceRate,
+          noRecordMode: state.noRecordMode,
+          stats: state.stats
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(toSave));
+      } catch (e) {
+        console.warn("儲存本地進度失敗:", e);
+      }
+    }
+
+    /**
+     * ============================================================================
+     * DOM 元素參照
+     * ============================================================================
+     */
+    const el = {
+      modeTabs: document.querySelectorAll(".mode-tab"),
+      statSeen: document.getElementById("stat-seen"),
+      statRecorded: document.getElementById("stat-recorded"),
+      statMastered: document.getElementById("stat-mastered"),
+      statBookmarked: document.getElementById("stat-bookmarked"),
+      btnToggleMasteredTop: document.getElementById("btn-toggle-mastered-top"),
+      iconMasteredBadge: document.getElementById("icon-mastered-badge"),
+      btnToggleBookmarkTop: document.getElementById("btn-toggle-bookmark-top"),
+      iconBookmarkBadge: document.getElementById("icon-bookmark-badge"),
+
+      currentLevelBadge: document.getElementById("current-level-badge"),
+      promptHeading: document.getElementById("prompt-heading"),
+      promptZh: document.getElementById("prompt-zh"),
+      shadowingBox: document.getElementById("shadowing-box"),
+      shadowingEn: document.getElementById("shadowing-en"),
+      shadowingTip: document.getElementById("shadowing-tip"),
+
+      listeningBox: document.getElementById("listening-box"),
+      btnListenPlay: document.getElementById("btn-listen-play"),
+      btnListenSlow: document.getElementById("btn-listen-slow"),
+      dictationInput: document.getElementById("dictation-input"),
+      dictationFeedback: document.getElementById("dictation-feedback"),
+
+      recorderSection: document.getElementById("recorder-section"),
+      btnRecord: document.getElementById("btn-record"),
+      recordingStatus: document.getElementById("recording-status"),
+      sttResultBox: document.getElementById("stt-result-box"),
+      sttTranscript: document.getElementById("stt-transcript"),
+
+      answerRevealBox: document.getElementById("answer-reveal-box"),
+      answerEn: document.getElementById("answer-en"),
+      answerZh: document.getElementById("answer-zh"),
+      answerTip: document.getElementById("answer-tip"),
+      btnTtsNormal: document.getElementById("btn-tts-normal"),
+      btnTtsSlow: document.getElementById("btn-tts-slow"),
+      btnPlayUserAudio: document.getElementById("btn-play-user-audio"),
+      btnMarkMastered: document.getElementById("btn-mark-mastered"),
+      btnMarkBookmark: document.getElementById("btn-mark-bookmark"),
+      btnNextInside: document.getElementById("btn-next-inside"),
+
+      preAnswerActions: document.getElementById("pre-answer-actions"),
+      btnShowAnswer: document.getElementById("btn-show-answer"),
+      btnPrevCard: document.getElementById("btn-prev-card"),
+      btnNextCard: document.getElementById("btn-next-card"),
+      btnToggleNoRecord: document.getElementById("btn-toggle-norecord"),
+      noMicBadge: document.getElementById("no-mic-badge"),
+
+      shadowingControls: document.getElementById("shadowing-controls"),
+      btnShadowPrev: document.getElementById("btn-shadow-prev"),
+      btnShadowPlay: document.getElementById("btn-shadow-play"),
+      btnShadowLoop: document.getElementById("btn-shadow-loop"),
+      btnShadowNext: document.getElementById("btn-shadow-next"),
+
+      selectLevel: document.getElementById("select-level"),
+      selectCategory: document.getElementById("select-category"),
+      cardCounter: document.getElementById("card-counter"),
+      btnOnlyUnmastered: document.getElementById("btn-only-unmastered"),
+      btnShuffle: document.getElementById("btn-shuffle"),
+      btnResetFilter: document.getElementById("btn-reset-filter"),
+      btnToggleAccent: document.getElementById("btn-toggle-accent"),
+
+      userAudioPlayer: document.getElementById("user-audio-player"),
+
+      modalHelp: document.getElementById("modal-help"),
+      btnModeHelp: document.getElementById("btn-mode-help"),
+      btnShortcutHelp: document.getElementById("btn-shortcut-help"),
+      btnCloseHelp: document.getElementById("btn-close-help"),
+      btnCloseHelpBottom: document.getElementById("btn-close-help-bottom"),
+
+      modalProgress: document.getElementById("modal-progress"),
+      btnOpenProgress: document.getElementById("btn-open-progress"),
+      btnCloseProgress: document.getElementById("btn-close-progress"),
+      modalStatSeen: document.getElementById("modal-stat-seen"),
+      modalStatMastered: document.getElementById("modal-stat-mastered"),
+      modalStatBookmarked: document.getElementById("modal-stat-bookmarked"),
+      btnExportJson: document.getElementById("btn-export-json"),
+      btnImportJson: document.getElementById("btn-import-json"),
+      progressIoArea: document.getElementById("progress-io-area"),
+      btnResetAllData: document.getElementById("btn-reset-all-data"),
+      progressToast: document.getElementById("progress-toast")
+    };
+
+    /**
+     * ============================================================================
+     * 語音合成 (TTS)
+     * ============================================================================
+     */
+    let availableVoices = [];
+    function loadVoices() {
+      if ("speechSynthesis" in window) {
+        availableVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    if ("speechSynthesis" in window) {
+      loadVoices();
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function speakText(text, customRate = null) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = state.voiceLang;
+      utterance.rate = customRate !== null ? customRate : state.voiceRate;
+
+      if (availableVoices.length > 0) {
+        const preferred =
+          availableVoices.find((v) => v.lang === state.voiceLang && (v.name.includes("Google") || v.name.includes("Natural") || v.name.includes("Samantha") || v.name.includes("Daniel"))) ||
+          availableVoices.find((v) => v.lang.startsWith(state.voiceLang));
+        if (preferred) utterance.voice = preferred;
+      }
+
+      utterance.onend = () => {
+        if (state.mode === "shadowing" && state.shadowLoop) {
+          setTimeout(() => {
+            if (state.mode === "shadowing" && state.shadowLoop) {
+              speakText(getCurrentCard().en);
+            }
+          }, 900);
+        }
+      };
+
+      window.speechSynthesis.speak(utterance);
+    }
+
+    /**
+     * ============================================================================
+     * 語音錄音 (MediaRecorder) 與 語音辨識 (SpeechRecognition)
+     * ============================================================================
+     */
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recognition = null;
+    let latestTranscript = "";
+
+    const SpeechRecognitionAPI = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    async function toggleRecording() {
+      if (state.isRecording) {
+        stopRecording();
+      } else {
+        await startRecording();
+      }
+    }
+
+    async function startRecording() {
+      if (state.isRecording) return;
+      window.speechSynthesis && window.speechSynthesis.cancel();
+
+      latestTranscript = "";
+      el.sttResultBox.classList.add("hidden");
+      el.sttTranscript.innerHTML = "";
+
+      try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          audioChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) audioChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = () => {
+            const blob = new Blob(audioChunks, { type: "audio/webm" });
+            if (state.userAudioUrl) URL.revokeObjectURL(state.userAudioUrl);
+            state.userAudioUrl = URL.createObjectURL(blob);
+            el.userAudioPlayer.src = state.userAudioUrl;
+            el.btnPlayUserAudio.classList.remove("hidden");
+            stream.getTracks().forEach((track) => track.stop());
+          };
+
+          mediaRecorder.start();
+        }
+      } catch (err) {
+        console.warn("無法存取麥克風:", err);
+        el.recordingStatus.textContent = "⚠️ 無法存取麥克風（請檢查權限或改用「不錄音」模式）";
+        return;
+      }
+
+      if (SpeechRecognitionAPI) {
+        try {
+          recognition = new SpeechRecognitionAPI();
+          recognition.lang = state.voiceLang;
+          recognition.interimResults = true;
+          recognition.continuous = false;
+
+          recognition.onresult = (event) => {
+            let transcript = "";
+            for (let i = event.resultIndex; i < event.results.length; i++) {
+              transcript += event.results[i][0].transcript;
+            }
+            latestTranscript = transcript.trim();
+            if (latestTranscript) {
+              el.sttResultBox.classList.remove("hidden");
+              el.sttTranscript.textContent = latestTranscript;
+            }
+          };
+
+          recognition.onerror = (e) => {
+            console.warn("語音辨識提示:", e.error);
+          };
+
+          recognition.start();
+        } catch (e) {
+          console.warn("SpeechRecognition 啟動失敗:", e);
+        }
+      }
+
+      state.isRecording = true;
+      el.btnRecord.classList.add("is-recording");
+      el.recordingStatus.textContent = "🔴 正在錄音中... 說完請再按一次紅鈕停止";
+      el.recordingStatus.classList.add("active-rec");
+    }
+
+    function stopRecording() {
+      if (!state.isRecording) return;
+      state.isRecording = false;
+      el.btnRecord.classList.remove("is-recording");
+      el.recordingStatus.classList.remove("active-rec");
+      el.recordingStatus.textContent = "錄音完成！對照下方標準答案與發音";
+
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+
+      state.stats.recordedCount += 1;
+      saveState();
+      updateStatsUI();
+
+      if (latestTranscript) {
+        renderSpeechComparison(latestTranscript, getCurrentCard().en);
+      }
+
+      revealAnswer(true);
+    }
+
+    function renderSpeechComparison(spoken, target) {
+      const cleanWords = (str) =>
+        str
+          .toLowerCase()
+          .replace(/[.,!?;:'"()-]/g, "")
+          .split(/\s+/)
+          .filter(Boolean);
+
+      const targetSet = new Set(cleanWords(target));
+      const spokenWords = spoken.split(/\s+/);
+
+      const html = spokenWords
+        .map((word) => {
+          const normalized = word.toLowerCase().replace(/[.,!?;:'"()-]/g, "");
+          if (targetSet.has(normalized)) {
+            return `<span style="color: var(--green); font-weight: 700;">${escapeHtml(word)}</span>`;
+          } else {
+            return `<span style="color: #d97706; text-decoration: underline wavy;">${escapeHtml(word)}</span>`;
+          }
+        })
+        .join(" ");
+
+      el.sttResultBox.classList.remove("hidden");
+      el.sttTranscript.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;" }[m]));
+    }
+
+    /**
+     * ============================================================================
+     * 題庫級別與主題篩選控制
+     * ============================================================================
+     */
+    function buildCategoryDropdown() {
+      const select = el.selectCategory;
+      select.innerHTML = "";
+
+      if (state.levelFilter === "bookmarked") {
+        const opt = document.createElement("option");
+        opt.value = "all";
+        opt.textContent = `全部已收藏題目 (${state.stats.bookmarkedIds.length} 句)`;
+        select.appendChild(opt);
+        state.categoryFilter = "all";
+        select.value = "all";
+        return;
+      }
+
+      const activeCats = state.levelFilter === "beginner" ? BEGINNER_CATEGORIES : ADVANCED_CATEGORIES;
+      const levelName = state.levelFilter === "beginner" ? "初級入門" : "進階實用";
+
+      const allOpt = document.createElement("option");
+      allOpt.value = "all";
+      allOpt.textContent = `${levelName} · 全部主題 (500 句)`;
+      select.appendChild(allOpt);
+
+      activeCats.forEach((cat) => {
+        const option = document.createElement("option");
+        option.value = cat.id;
+        option.textContent = `${cat.name} (${cat.items.length} 句)`;
+        select.appendChild(option);
+      });
+
+      const validValues = ["all", ...activeCats.map((c) => c.id)];
+      if (!validValues.includes(state.categoryFilter)) {
+        state.categoryFilter = "all";
+      }
+      select.value = state.categoryFilter;
+    }
+
+    function rebuildDeck(keepCurrentId = false) {
+      const prevCardId = keepCurrentId && state.deck[state.currentIndex] ? state.deck[state.currentIndex].id : null;
+
+      let filtered = [];
+      if (state.levelFilter === "bookmarked") {
+        filtered = ALL_PHRASES.filter((p) => state.stats.bookmarkedIds.includes(p.id));
+      } else {
+        filtered = ALL_PHRASES.filter((p) => p.level === state.levelFilter);
+        if (state.categoryFilter !== "all") {
+          filtered = filtered.filter((p) => p.catId === state.categoryFilter);
+        }
+      }
+
+      if (state.onlyUnmastered) {
+        filtered = filtered.filter((p) => !state.stats.masteredIds.includes(p.id));
+      }
+
+      if (filtered.length === 0) {
+        filtered = [
+          {
+            id: "empty_placeholder",
+            level: state.levelFilter,
+            levelLabel: "提示",
+            catId: "none",
+            catName: "無符合題目",
+            zh: "目前篩選條件下沒有題目，請切換主題或取消篩選！",
+            en: "No phrases match this filter.",
+            tip: "點擊右下角 ✖ 可回到初級入門全部題庫"
+          }
+        ];
+      }
+
+      if (state.isShuffled && filtered.length > 1) {
+        for (let i = filtered.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [filtered[i], filtered[j]] = [filtered[j], filtered[i]];
+        }
+      }
+
+      state.deck = filtered;
+      if (prevCardId) {
+        const foundIdx = state.deck.findIndex((c) => c.id === prevCardId);
+        state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      } else {
+        state.currentIndex = 0;
+      }
+    }
+
+    function getCurrentCard() {
+      return state.deck[state.currentIndex] || ALL_PHRASES[0];
+    }
+
+    function renderCard() {
+      if (state.isRecording) stopRecording();
+
+      const card = getCurrentCard();
+      state.answerRevealed = false;
+      state.userAudioUrl = null;
+      el.btnPlayUserAudio.classList.add("hidden");
+      el.sttResultBox.classList.add("hidden");
+      el.dictationInput.value = "";
+      el.dictationFeedback.innerHTML = "";
+
+      el.cardCounter.textContent = `${state.currentIndex + 1} / ${state.deck.length}`;
+      el.currentLevelBadge.textContent = `${card.levelLabel} · ${card.catName}`;
+
+      el.promptZh.textContent = card.zh;
+      el.shadowingEn.textContent = card.en;
+      el.shadowingTip.textContent = card.tip ? `💡 ${card.tip}` : card.catName;
+
+      el.answerEn.textContent = card.en;
+      el.answerZh.textContent = card.zh;
+      el.answerTip.textContent = card.tip ? `💡 發音與用法提示：${card.tip}` : "";
+
+      updateCardActionButtons(card);
+
+      el.modeTabs.forEach((tab) => {
+        tab.classList.toggle("active", tab.dataset.mode === state.mode);
+      });
+
+      el.promptZh.classList.add("hidden");
+      el.shadowingBox.classList.add("hidden");
+      el.listeningBox.classList.add("hidden");
+      el.recorderSection.classList.add("hidden");
+      el.answerRevealBox.classList.add("hidden");
+      el.preAnswerActions.classList.add("hidden");
+      el.shadowingControls.classList.add("hidden");
+
+      if (state.mode === "speaking") {
+        el.promptHeading.textContent = "用英文說：";
+        el.promptZh.classList.remove("hidden");
+        el.preAnswerActions.classList.remove("hidden");
+        el.btnShowAnswer.textContent = "我不知道。給我看看。";
+
+        if (state.noRecordMode) {
+          el.recorderSection.classList.add("hidden");
+          el.btnToggleNoRecord.textContent = "切換回錄音模式";
+          el.noMicBadge.classList.remove("hidden");
+        } else {
+          el.recorderSection.classList.remove("hidden");
+          el.recordingStatus.textContent = "點擊紅鈕開口說英文（或按空白鍵）";
+          el.btnToggleNoRecord.textContent = "不錄音";
+          el.noMicBadge.classList.add("hidden");
+        }
+      } else if (state.mode === "listening") {
+        el.promptHeading.textContent = "聽英文並理解意思：";
+        el.listeningBox.classList.remove("hidden");
+        el.preAnswerActions.classList.remove("hidden");
+        el.btnShowAnswer.textContent = "顯示答案與中文";
+        el.btnToggleNoRecord.classList.add("hidden");
+        el.noMicBadge.classList.add("hidden");
+
+        setTimeout(() => speakText(card.en), 200);
+      } else if (state.mode === "shadowing") {
+        el.promptHeading.textContent = "跟讀練習：";
+        el.promptZh.classList.remove("hidden");
+        el.shadowingBox.classList.remove("hidden");
+        el.shadowingControls.classList.remove("hidden");
+        el.noMicBadge.classList.add("hidden");
+
+        if (!state.noRecordMode) {
+          el.recorderSection.classList.remove("hidden");
+          el.recordingStatus.textContent = "聽完示範後，可按紅鈕跟讀錄音比對";
+        }
+
+        setTimeout(() => speakText(card.en), 200);
+      }
+
+      if (state.mode !== "listening") {
+        el.btnToggleNoRecord.classList.remove("hidden");
+      }
+    }
+
+    function revealAnswer(autoPlayTts = true) {
+      const card = getCurrentCard();
+      if (!state.answerRevealed) {
+        state.answerRevealed = true;
+        state.stats.seenCount += 1;
+        if (card.id !== "empty_placeholder" && !state.stats.seenIds.includes(card.id)) {
+          state.stats.seenIds.push(card.id);
+        }
+        saveState();
+        updateStatsUI();
+      }
+
+      el.answerRevealBox.classList.remove("hidden");
+      el.preAnswerActions.classList.add("hidden");
+
+      if (autoPlayTts && card.id !== "empty_placeholder") {
+        speakText(card.en);
+      }
+    }
+
+    function nextCard() {
+      if (state.deck.length === 0) return;
+      state.currentIndex = (state.currentIndex + 1) % state.deck.length;
+      renderCard();
+    }
+
+    function prevCard() {
+      if (state.deck.length === 0) return;
+      state.currentIndex = (state.currentIndex - 1 + state.deck.length) % state.deck.length;
+      renderCard();
+    }
+
+    function toggleMastered() {
+      const card = getCurrentCard();
+      if (card.id === "empty_placeholder") return;
+
+      const idx = state.stats.masteredIds.indexOf(card.id);
+      if (idx >= 0) {
+        state.stats.masteredIds.splice(idx, 1);
+      } else {
+        state.stats.masteredIds.push(card.id);
+      }
+      saveState();
+      updateStatsUI();
+      updateCardActionButtons(card);
+    }
+
+    function toggleBookmark() {
+      const card = getCurrentCard();
+      if (card.id === "empty_placeholder") return;
+
+      const idx = state.stats.bookmarkedIds.indexOf(card.id);
+      if (idx >= 0) {
+        state.stats.bookmarkedIds.splice(idx, 1);
+      } else {
+        state.stats.bookmarkedIds.push(card.id);
+      }
+      saveState();
+      updateStatsUI();
+      updateCardActionButtons(card);
+      if (state.levelFilter === "bookmarked") {
+        buildCategoryDropdown();
+      }
+    }
+
+    function updateStatsUI() {
+      el.statSeen.textContent = state.stats.seenCount;
+      el.statRecorded.textContent = state.stats.recordedCount;
+      el.statMastered.textContent = state.stats.masteredIds.length;
+      el.statBookmarked.textContent = state.stats.bookmarkedIds.length;
+    }
+
+    function updateCardActionButtons(card) {
+      const isMastered = state.stats.masteredIds.includes(card.id);
+      const isBookmarked = state.stats.bookmarkedIds.includes(card.id);
+
+      if (isMastered) {
+        el.btnMarkMastered.textContent = "✅ 已掌握 (K)";
+        el.btnMarkMastered.className = "btn-mastered-active";
+        el.iconMasteredBadge.classList.add("mastered-active");
+      } else {
+        el.btnMarkMastered.textContent = "👍 標記已掌握 (K)";
+        el.btnMarkMastered.className = "btn-outline";
+        el.iconMasteredBadge.classList.remove("mastered-active");
+      }
+
+      if (isBookmarked) {
+        el.btnMarkBookmark.textContent = "⭐ 已加入收藏 (S)";
+        el.btnMarkBookmark.className = "btn-bookmark-active";
+        el.iconBookmarkBadge.classList.add("bookmarked-active");
+      } else {
+        el.btnMarkBookmark.textContent = "⭐ 加入收藏 (S)";
+        el.btnMarkBookmark.className = "btn-outline";
+        el.iconBookmarkBadge.classList.remove("bookmarked-active");
+      }
+    }
+
+    function checkDictation() {
+      const userVal = el.dictationInput.value.trim();
+      const target = getCurrentCard().en;
+      if (!userVal) {
+        revealAnswer(false);
+        return;
+      }
+
+      const normalize = (s) => s.toLowerCase().replace(/[.,!?;:'"()-]/g, "").replace(/\s+/g, " ").trim();
+      if (normalize(userVal) === normalize(target)) {
+        el.dictationFeedback.innerHTML = `<span style="color: var(--green); font-weight: 700;">🎉 完全正確！太厲害了！</span>`;
+      } else {
+        el.dictationFeedback.innerHTML = `<span style="color: #d97706;">已顯示標準答案，請對照拼字細節 👇</span>`;
+      }
+      revealAnswer(false);
+    }
+
+    /**
+     * ============================================================================
+     * 事件綁定
+     * ============================================================================
+     */
+    function bindEvents() {
+      el.modeTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          state.mode = tab.dataset.mode;
+          saveState();
+          renderCard();
+        });
+      });
+
+      el.btnToggleMasteredTop.addEventListener("click", toggleMastered);
+      el.btnToggleBookmarkTop.addEventListener("click", toggleBookmark);
+      el.btnRecord.addEventListener("click", toggleRecording);
+
+      el.btnShowAnswer.addEventListener("click", () => revealAnswer(true));
+      el.btnPrevCard.addEventListener("click", prevCard);
+      el.btnNextCard.addEventListener("click", nextCard);
+      el.btnNextInside.addEventListener("click", nextCard);
+
+      el.btnToggleNoRecord.addEventListener("click", () => {
+        state.noRecordMode = !state.noRecordMode;
+        saveState();
+        renderCard();
+      });
+
+      el.btnTtsNormal.addEventListener("click", () => speakText(getCurrentCard().en, 1.0));
+      el.btnTtsSlow.addEventListener("click", () => speakText(getCurrentCard().en, 0.8));
+      el.btnPlayUserAudio.addEventListener("click", () => {
+        if (state.userAudioUrl) el.userAudioPlayer.play();
+      });
+      el.btnMarkMastered.addEventListener("click", toggleMastered);
+      el.btnMarkBookmark.addEventListener("click", toggleBookmark);
+
+      el.btnListenPlay.addEventListener("click", () => speakText(getCurrentCard().en, state.voiceRate));
+      el.btnListenSlow.addEventListener("click", () => speakText(getCurrentCard().en, 0.8));
+      el.dictationInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          e.stopPropagation();
+          checkDictation();
+        }
+      });
+
+      el.btnShadowPrev.addEventListener("click", prevCard);
+      el.btnShadowNext.addEventListener("click", nextCard);
+      el.btnShadowPlay.addEventListener("click", () => speakText(getCurrentCard().en));
+      el.btnShadowLoop.addEventListener("click", () => {
+        state.shadowLoop = !state.shadowLoop;
+        el.btnShadowLoop.textContent = state.shadowLoop ? "🔁 單句循環：開" : "🔁 單句循環：關";
+        el.btnShadowLoop.classList.toggle("active", state.shadowLoop);
+        if (state.shadowLoop) speakText(getCurrentCard().en);
+      });
+
+      // 口音快速切換
+      el.btnToggleAccent.addEventListener("click", () => {
+        state.voiceLang = state.voiceLang === "en-US" ? "en-GB" : "en-US";
+        el.btnToggleAccent.textContent = state.voiceLang === "en-US" ? "口音：美式 (en-US)" : "口音：英式 (en-GB)";
+        saveState();
+        speakText(getCurrentCard().en);
+      });
+
+      // 下拉選單 1：難度級別切換
+      el.selectLevel.addEventListener("change", (e) => {
+        state.levelFilter = e.target.value;
+        state.categoryFilter = "all";
+        saveState();
+        buildCategoryDropdown();
+        rebuildDeck(false);
+        renderCard();
+      });
+
+      // 下拉選單 2：主題分類切換
+      el.selectCategory.addEventListener("change", (e) => {
+        state.categoryFilter = e.target.value;
+        saveState();
+        rebuildDeck(false);
+        renderCard();
+      });
+
+      // 隱藏已掌握篩選
+      el.btnOnlyUnmastered.addEventListener("click", () => {
+        state.onlyUnmastered = !state.onlyUnmastered;
+        el.btnOnlyUnmastered.classList.toggle("active", state.onlyUnmastered);
+        saveState();
+        rebuildDeck(true);
+        renderCard();
+      });
+
+      // 隨機亂序開關
+      el.btnShuffle.addEventListener("click", () => {
+        state.isShuffled = !state.isShuffled;
+        el.btnShuffle.textContent = state.isShuffled ? "🔀 隨機" : "🔀 順序";
+        el.btnShuffle.classList.toggle("active", state.isShuffled);
+        rebuildDeck(false);
+        renderCard();
+      });
+
+      // 底部右側 ✖ 重置回初級入門全部主題第 1 題
+      el.btnResetFilter.addEventListener("click", () => {
+        state.levelFilter = "beginner";
+        state.categoryFilter = "all";
+        state.onlyUnmastered = false;
+        state.isShuffled = false;
+        el.selectLevel.value = "beginner";
+        el.btnOnlyUnmastered.classList.remove("active");
+        el.btnShuffle.textContent = "🔀 順序";
+        el.btnShuffle.classList.remove("active");
+        saveState();
+        buildCategoryDropdown();
+        rebuildDeck(false);
+        renderCard();
+      });
+
+      // 說明彈窗
+      const openHelp = () => el.modalHelp.classList.remove("hidden");
+      const closeHelp = () => el.modalHelp.classList.add("hidden");
+      el.btnModeHelp.addEventListener("click", openHelp);
+      el.btnShortcutHelp.addEventListener("click", openHelp);
+      el.btnCloseHelp.addEventListener("click", closeHelp);
+      el.btnCloseHelpBottom.addEventListener("click", closeHelp);
+      el.modalHelp.addEventListener("click", (e) => {
+        if (e.target === el.modalHelp) closeHelp();
+      });
+
+      // 進度管理彈窗
+      const openProgress = () => {
+        el.modalStatSeen.textContent = state.stats.seenCount;
+        el.modalStatMastered.textContent = `${state.stats.masteredIds.length} / ${ALL_PHRASES.length}`;
+        el.modalStatBookmarked.textContent = state.stats.bookmarkedIds.length;
+        el.progressToast.textContent = "";
+        el.modalProgress.classList.remove("hidden");
+      };
+      const closeProgress = () => el.modalProgress.classList.add("hidden");
+
+      el.btnOpenProgress.addEventListener("click", openProgress);
+      el.btnCloseProgress.addEventListener("click", closeProgress);
+      el.modalProgress.addEventListener("click", (e) => {
+        if (e.target === el.modalProgress) closeProgress();
+      });
+
+      el.btnExportJson.addEventListener("click", () => {
+        const json = JSON.stringify(state.stats);
+        el.progressIoArea.value = json;
+        el.progressIoArea.select();
+        try {
+          document.execCommand("copy");
+          el.progressToast.textContent = "✅ 已複製進度代碼到剪貼簿！";
+        } catch (err) {
+          el.progressToast.textContent = "✅ 已產生代碼，請手動全選複製";
+        }
+      });
+
+      el.btnImportJson.addEventListener("click", () => {
+        try {
+          const parsed = JSON.parse(el.progressIoArea.value.trim());
+          if (parsed && typeof parsed.seenCount === "number") {
+            state.stats = {
+              seenCount: parsed.seenCount || 0,
+              recordedCount: parsed.recordedCount || 0,
+              masteredIds: Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [],
+              bookmarkedIds: Array.isArray(parsed.bookmarkedIds) ? parsed.bookmarkedIds : [],
+              seenIds: Array.isArray(parsed.seenIds) ? parsed.seenIds : []
+            };
+            saveState();
+            updateStatsUI();
+            buildCategoryDropdown();
+            rebuildDeck(true);
+            renderCard();
+            openProgress();
+            el.progressToast.textContent = "✅ 進度還原成功！";
+          } else {
+            el.progressToast.textContent = "❌ 格式不正確，請確認貼上完整代碼";
+          }
+        } catch (e) {
+          el.progressToast.textContent = "❌ 無法解析代碼，請檢查格式";
+        }
+      });
+
+      el.btnResetAllData.addEventListener("click", () => {
+        state.stats = {
+          seenCount: 0,
+          recordedCount: 0,
+          masteredIds: [],
+          bookmarkedIds: [],
+          seenIds: []
+        };
+        saveState();
+        updateStatsUI();
+        buildCategoryDropdown();
+        rebuildDeck(true);
+        renderCard();
+        openProgress();
+        el.progressToast.textContent = "已重置所有本地學習紀錄";
+      });
+
+      // 全域鍵盤快捷鍵
+      document.addEventListener("keydown", (e) => {
+        if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+        if (!el.modalHelp.classList.contains("hidden") || !el.modalProgress.classList.contains("hidden")) {
+          if (e.key === "Escape") {
+            closeHelp();
+            closeProgress();
+          }
+          return;
+        }
+
+        if (e.code === "Space") {
+          e.preventDefault();
+          if (state.mode === "speaking" && !state.noRecordMode) {
+            toggleRecording();
+          } else {
+            speakText(getCurrentCard().en);
+          }
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          if (state.mode === "shadowing") {
+            nextCard();
+          } else if (!state.answerRevealed) {
+            revealAnswer(true);
+          } else {
+            nextCard();
+          }
+        } else if (e.key === "ArrowRight") {
+          e.preventDefault();
+          nextCard();
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevCard();
+        } else if (e.key.toLowerCase() === "r") {
+          speakText(getCurrentCard().en);
+        } else if (e.key.toLowerCase() === "k") {
+          toggleMastered();
+        } else if (e.key.toLowerCase() === "s") {
+          toggleBookmark();
+        }
+      });
+    }
+
+    /**
+     * ============================================================================
+     * 初始化應用程式
+     * ============================================================================
+     */
+    function init() {
+      loadState();
+      el.selectLevel.value = state.levelFilter;
+      el.btnOnlyUnmastered.classList.toggle("active", state.onlyUnmastered);
+      el.btnToggleAccent.textContent = state.voiceLang === "en-US" ? "口音：美式 (en-US)" : "口音：英式 (en-GB)";
+      updateStatsUI();
+      buildCategoryDropdown();
+      rebuildDeck(false);
+      bindEvents();
+      renderCard();
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
